@@ -305,8 +305,8 @@
 .pk-arrivals .rev__score .t, .pk-arrivals .t { color: var(--pk-tp); }
 .pk-arrivals .fan { display: flex; justify-content: center; flex-wrap: wrap; }
 .pk-arrivals .fan + .fan { margin-top: 50px; }
-.pk-arrivals .fan figure { margin: 0 -20px; width: 340px; padding: 26px; border-radius: 28px; background: #fff; box-shadow: 0 24px 50px -30px rgba(12,35,64,.5); text-align: left; transition: transform .4s; transform: rotate(-5deg) translateY(16px); }
-.pk-arrivals .rev--plain .fan figure { margin: 0 -12px; width: 330px; }
+.pk-arrivals .fan figure { margin: 0 6px; width: 340px; padding: 26px; border-radius: 28px; background: #fff; box-shadow: 0 24px 50px -30px rgba(12,35,64,.5); text-align: left; transition: transform .4s; transform: rotate(-5deg) translateY(16px); }
+.pk-arrivals .rev--plain .fan figure { margin: 0 6px; width: 330px; }
 .pk-arrivals .fan figure:nth-child(2) { position: relative; z-index: 2; transform: none; background: var(--pk-ink); color: #fff; }
 .pk-arrivals .fan figure:nth-child(3) { transform: rotate(5deg) translateY(16px); }
 .pk-arrivals .fan figure:hover { transform: rotate(0deg) translateY(-10px); z-index: 3; }
@@ -349,6 +349,7 @@
 .pk-arrivals .qstrip { position: relative; z-index: 3; margin: -70px auto 0; max-width: 1080px; padding: 12px; border-radius: 99px; background: #fff; box-shadow: 0 30px 60px -30px rgba(12,35,64,.5); display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto; gap: 10px; align-items: end; }
 .pk-arrivals .qstrip label:first-child { padding-left: 12px; }
 .pk-arrivals .qstrip .btn2 { height: 48px; padding-top: 0; padding-bottom: 0; }
+.pk-arrivals .sk-item + .w > .qstrip { margin-top: 30px; margin-bottom: 40px; }
 .pk-arrivals .qstrip__t { position: absolute; left: -9999px; }
 
 /* ---------- Fleet page: orbit rows ---------- */
@@ -631,6 +632,15 @@
   .pk-arrivals .rcar:nth-child(3n+2), .pk-arrivals .rpost:nth-child(3n+2), .pk-arrivals .member:nth-child(even), .pk-arrivals .simcar:nth-child(even) { margin-top: 0; }
   .pk-arrivals .ahero img { height: 260px; border-radius: 120px 120px 40px 40px; }
   .pk-arrivals .band-navy { border-radius: 40px 40px 0 0; }
+  .pk-arrivals .split > *, .pk-arrivals .blist__head > * { min-width: 0; }
+  .pk-arrivals .ftable { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-arrivals .ftable td, .pk-arrivals .ftable th { white-space: nowrap; }
+  .pk-arrivals .cmp__box { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 26px; }
+  .pk-arrivals .cmp table { min-width: 460px; }
+  .pk-arrivals .blist__head .tabs { display: flex; flex-wrap: wrap; border-radius: 24px; }
+  .pk-arrivals .bpill { min-width: 0; padding-right: 16px; gap: 14px; }
+  .pk-arrivals .bpill img { width: 90px; height: 90px; }
+  .pk-arrivals .bpill > span:nth-child(2) { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

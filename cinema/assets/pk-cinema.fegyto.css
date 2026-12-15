@@ -193,9 +193,9 @@
 .pk-cinema .hero__text { margin: 28px 0 0; max-width: 470px; font-size: 19px; line-height: 1.7; color: var(--pk-cream); }
 
 .pk-cinema .phero { --bh: 60px; background: #000; }
-.pk-cinema .phero__in { position: relative; z-index: 4; padding: 120px 0; }
-.pk-cinema .phero--bare .phero__in { padding: 110px 0 90px; }
-.pk-cinema .phero--book .phero__in { padding: 110px 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.pk-cinema .phero__in { position: relative; z-index: 4; padding-top: 120px; padding-bottom: 120px; }
+.pk-cinema .phero--bare .phero__in { padding-top: 110px; padding-bottom: 90px; }
+.pk-cinema .phero--book .phero__in { padding-top: 110px; padding-bottom: 110px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
 .pk-cinema .phero h1 { font-size: clamp(66px, 7.6vw, 118px); line-height: .92; }
 .pk-cinema .phero__text { max-width: 500px; font-size: 19px; color: var(--pk-cream); }
 .pk-cinema .crumb { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px; font: 700 12px var(--pk-mono); letter-spacing: .24em; text-transform: uppercase; }
@@ -429,6 +429,8 @@
 .pk-cinema .bfeat { padding: 100px 0; background: var(--pk-screen); }
 .pk-cinema .bfeat__a { display: block; color: inherit; position: relative; }
 .pk-cinema .bfeat__over { position: absolute; left: 40px; right: 40px; bottom: 30px; z-index: 2; }
+.pk-cinema .bfeat__a .star::after, .pk-cinema .svc-feat__big .star::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.9)); }
+.pk-cinema .bfeat__over h2, .pk-cinema .svc-feat__over h3, .pk-cinema .svc-feat__over h2, .pk-cinema .svc-feat__over .k { text-shadow: 0 2px 18px rgba(0,0,0,.7); }
 .pk-cinema .bfeat__over h2 { font-size: 84px; line-height: .9; max-width: 900px; }
 .pk-cinema .bfeat__by { margin: 22px 0 0; font: 400 13px var(--pk-mono); letter-spacing: .2em; text-transform: uppercase; }
 .pk-cinema .blist { padding: 90px 0 110px; background: #000; }
@@ -501,7 +503,9 @@
   .pk-cinema .apost__grid, .pk-cinema .relp__grid, .pk-cinema .story__grid, .pk-cinema .team__grid, .pk-cinema .careers__grid, .pk-cinema .contact__grid,
   .pk-cinema .laurels__grid, .pk-cinema .brow, .pk-cinema .slate__grid, .pk-cinema .clap__grid, .pk-cinema .form2, .pk-cinema .abox form { grid-template-columns: 1fr !important; }
   .pk-cinema .nav, .pk-cinema .hide-s { display: none !important; }
-  .pk-cinema .lt { grid-template-columns: 1fr 1fr !important; }
+  .pk-cinema .lt { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pk-cinema .lt > * { min-width: 0; overflow-wrap: anywhere; }
+  .pk-cinema .mq.r:has(> .lt) { padding: 30px 16px; }
   .pk-cinema .sheet { padding: 30px 22px; }
   .pk-cinema .sheet .row { grid-template-columns: 1fr; }
   .pk-cinema .ticket { grid-template-columns: 1fr; }
@@ -515,6 +519,14 @@
   .pk-cinema .cast__item, .pk-cinema .poster, .pk-cinema .relp__a, .pk-cinema .team__low, .pk-cinema .svc-feat__pair > * { margin-top: 0 !important; }
   .pk-cinema .wall { columns: 1; }
   .pk-cinema .slate { translate: none; margin-top: 20px; }
+  .pk-cinema .bfeat__over, .pk-cinema .svc-feat__over { position: static; margin-top: 18px; }
+  .pk-cinema .bfeat__a .star::after, .pk-cinema .svc-feat__big .star::after { display: none; }
+  .pk-cinema .svc-feat__over h2, .pk-cinema .svc-feat__over h3, .pk-cinema .bfeat__over h2 { font-size: 40px; text-shadow: none; overflow-wrap: break-word; }
+  .pk-cinema .careers__grid > *, .pk-cinema .phero__in > * { min-width: 0; }
+  .pk-cinema .careers__board { padding: 40px 18px; }
+  .pk-cinema .careers__board b { font-size: clamp(36px, 12vw, 56px); overflow-wrap: break-word; }
+  .pk-cinema .careers__board p { letter-spacing: .18em; }
+  .pk-cinema .phero h1 { font-size: clamp(44px, 14vw, 66px); overflow-wrap: break-word; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-cinema *, .pk-cinema *::before, .pk-cinema *::after { animation: none !important; transition: none !important; }

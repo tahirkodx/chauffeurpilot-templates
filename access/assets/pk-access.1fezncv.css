@@ -198,6 +198,10 @@
 .pk-access summary::after{content:"+";font-size:1.4em;line-height:.8;color:var(--pk-clay)}
 .pk-access details[open] summary::after{content:"−"}
 .pk-access details p{margin:0;padding:0 1.2em 1.1em;line-height:1.65}
+/* inline Q&A blocks (shared sk-faq) sit inside this pack's bordered details: pad them like the main FAQ */
+.pk-access .sk-faq__item.sk-faq__item summary{padding:1em 2.8em 1em 1.2em}
+.pk-access .sk-faq__item.sk-faq__item summary::after{right:1em}
+.pk-access .sk-faq__item.sk-faq__item{border-bottom:2px solid var(--pk-line)}
 .pk-access .faq h2{margin:0 0 .4em}
 .pk-access .faq__lic{margin-top:1.6em}
 .pk-access .rev{margin:0;padding:1.6em;border-radius:1.6em;background:var(--pk-bg2);border:2px solid var(--pk-line)}
@@ -381,6 +385,11 @@
   .pk-access .rampsvg--big{width:100%;box-sizing:border-box}
   .pk-access .post{grid-template-columns:1fr}
   .pk-access .post__m{text-align:left}
+  /* fare / compare tables: scroll sideways, fade the right edge */
+  .pk-access .tbl{display:block;width:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-right:24px;-webkit-mask-image:linear-gradient(to left,transparent,#000 24px);mask-image:linear-gradient(to left,transparent,#000 24px)}
+  .pk-access .tbl thead th{white-space:nowrap}
+  .pk-access .cols{grid-template-columns:minmax(0,1fr) !important}
+  .pk-access .tbl caption{white-space:normal;max-width:calc(100vw - 60px)}
 }
 @media (prefers-reduced-motion:reduce){
   .pk-access *,.pk-access *::before,.pk-access *::after{animation:none !important;transition:none !important}

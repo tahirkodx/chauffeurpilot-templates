@@ -155,7 +155,7 @@
 .pk-golden-hour .hero__in--side { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
 .pk-golden-hour .hero h1 { margin: 22px 0 0; font: 400 clamp(54px, 6vw, 92px)/1 var(--pk-display); text-shadow: 0 10px 40px rgba(75,46,79,.35); }
 .pk-golden-hour .hero__kick { margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--pk-sun-pale); }
-.pk-golden-hour .hero__text { margin: 22px 0 0; max-width: 500px; font-size: 19px; line-height: 1.65; color: var(--pk-on-sky); }
+.pk-golden-hour .hero__text { margin: 22px 0 0; max-width: 500px; font-size: 19px; line-height: 1.65; color: var(--pk-on-sky); text-shadow: 0 1px 2px rgba(75,46,79,.55), 0 0 16px rgba(75,46,79,.45); }
 .pk-golden-hour .hero__btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
 .pk-golden-hour .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--pk-on-sky); }
 .pk-golden-hour .crumb a { color: #fff; }
@@ -410,7 +410,8 @@
 .pk-golden-hour .news { padding: 90px var(--pk-gutter) 170px; }
 .pk-golden-hour .news__f { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
 .pk-golden-hour .news__t { font: 400 52px/1.05 var(--pk-display); }
-.pk-golden-hour .news__d { margin-top: 12px; color: var(--pk-on-sky); }
+.pk-golden-hour .news__d { margin-top: 12px; color: var(--pk-on-sky); text-shadow: 0 1px 3px rgba(75,46,79,.8), 0 0 20px rgba(75,46,79,.6); }
+.pk-golden-hour .news__t { text-shadow: 0 2px 18px rgba(75,46,79,.45); }
 .pk-golden-hour .news__l { display: block; font-size: 13px; font-weight: 600; }
 .pk-golden-hour .news .qform__go { margin-top: 12px; width: 100%; padding: 15px; }
 
@@ -505,7 +506,7 @@
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
   .pk-golden-hour .show-s { display: block !important; }
-  .pk-golden-hour .cols { grid-template-columns: 1fr !important; }
+  .pk-golden-hour .cols { grid-template-columns: minmax(0, 1fr) !important; }
   .pk-golden-hour .hide-s { display: none !important; }
   .pk-golden-hour .arc > *, .pk-golden-hour .ov { transform: none !important; margin: 0 !important; }
   .pk-golden-hour .hdr__bar { flex-wrap: wrap; }
@@ -515,7 +516,19 @@
   .pk-golden-hour .story { height: auto; }
   .pk-golden-hour .story__lan { position: relative; left: auto; bottom: auto; margin: -60px var(--pk-gutter) 0; }
   .pk-golden-hour .incl__lan, .pk-golden-hour .vrow__lan, .pk-golden-hour .feat__lan { margin: -40px 0 0 !important; }
-  .pk-golden-hour .specs__grid, .pk-golden-hour .ideal__items { grid-template-columns: 1fr 1fr !important; }
+  .pk-golden-hour .specs__grid, .pk-golden-hour .ideal__items { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pk-golden-hour .semi__line { width: 100%; max-width: 190px; }
+  .pk-golden-hour .hero__text { text-shadow: 0 1px 3px rgba(75,46,79,.85), 0 0 22px rgba(75,46,79,.7); }
+  .pk-golden-hour .hero__pills span { background: rgba(75,46,79,.28); }
+  /* curved area marquee: larger on phones (it is a clipped marquee by design) */
+  .pk-golden-hour .mq { overflow: hidden; }
+  .pk-golden-hour .marquee { width: 250%; max-width: none; margin-left: -60%; }
+  .pk-golden-hour .semi { max-width: 100%; }
+  .pk-golden-hour .semi--ph { font-size: 15px; }
+  /* photo circles keep their size on desktop but never outgrow a phone */
+  .pk-golden-hour .orb { max-width: 100%; height: auto !important; aspect-ratio: 1; }
+  /* wide tables already scroll; fade the right edge so it reads as more to see */
+  .pk-golden-hour .tblwrap { padding-right: 28px; -webkit-mask-image: linear-gradient(to left, transparent, #000 28px); mask-image: linear-gradient(to left, transparent, #000 28px); }
   .pk-golden-hour .contact__form { grid-template-columns: 1fr; padding: 28px; }
   .pk-golden-hour .qform { grid-template-columns: 1fr; }
   .pk-golden-hour .ftr__cols { grid-template-columns: 1fr 1fr !important; }

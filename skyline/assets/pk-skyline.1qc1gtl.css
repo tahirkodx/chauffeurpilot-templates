@@ -359,6 +359,19 @@
   .pk-skyline .cmp { font-size: 14px; }
   .pk-skyline .cmp thead th { font-size: 18px; padding: 12px; }
   .pk-skyline .cmp td, .pk-skyline .cmp tbody th { padding: 12px; }
+  /* compare table: scroll sideways inside its panel, fade on the right edge */
+  .pk-skyline .cmp { display: block; width: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-right: 24px; -webkit-mask-image: linear-gradient(to left, transparent, #000 24px); mask-image: linear-gradient(to left, transparent, #000 24px); }
+  .pk-skyline .cmp td, .pk-skyline .cmp thead th { min-width: 96px; }
+  /* similar cars: smaller round photo so the text fits beside it */
+  .pk-skyline .cols > a > img.ph { width: 110px !important; height: 110px !important; }
+  .pk-skyline .cols > a { gap: 18px !important; min-width: 0; }
+  .pk-skyline .tkt:not(.tkt--home) { grid-template-columns: 1fr 132px !important; }
+  .pk-skyline .tkt__price { font-size: 16px; }
+  .pk-skyline .tkt .stub { padding: 12px 6px; }
+  /* about "skyline" stats: wrap into two columns of buildings */
+  .pk-skyline .cols:has(> .bld) { flex-wrap: wrap; }
+  .pk-skyline .bld { flex: 1 1 calc(50% - 36px); min-width: 0; padding: 20px 14px; }
+  .pk-skyline .bld b { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-skyline *, .pk-skyline *::before, .pk-skyline *::after { animation: none !important; transition: none !important; }

@@ -188,7 +188,16 @@
   .pk-family .qstrip{border-radius:36px}
   .pk-family .post{grid-template-columns:1fr;margin-left:0 !important}
   .pk-family .jrow{grid-template-columns:48px 1fr;border-radius:30px;margin-left:0 !important}
-  .pk-family .tb__wrap{overflow-x:auto}
+  .pk-family .tb__wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pk-family .tb__wrap::before{content:"Swipe to see more \2192" / "";display:block;margin-bottom:6px;font-size:13px;font-weight:800;color:var(--pk-tea)}
+  .pk-family .panel{padding:40px 24px !important;border-radius:48px !important;gap:30px !important}
+  .pk-family .panel h2{font-size:clamp(34px,10vw,48px) !important;overflow-wrap:break-word}
+  .pk-family .panel .blob{box-sizing:border-box;max-width:100%}
+  .pk-family .panel.blob{animation:none;border-radius:48px}
+  .pk-family .pn{grid-template-columns:1fr !important;padding:30px 24px !important;gap:12px !important;justify-items:center;text-align:center}
+  .pk-family .pn svg{width:150px;height:150px}
+  .pk-family .pn h3{font-size:28px !important}
+  .pk-family .relcar{grid-template-columns:1fr !important;gap:16px}
   .pk-family h1{font-size:48px !important}
 }
 @media (prefers-reduced-motion:reduce){

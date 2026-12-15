@@ -296,6 +296,7 @@
 .pk-isometric .info a.big { font-size: 26px; }
 
 /* ---------- Small screens ---------- */
+@keyframes pk-isometric-cue { from { opacity: 1; } to { opacity: .25; } }
 @media (max-width: 860px) {
   .pk-isometric .cols, .pk-isometric .atlas__head { grid-template-columns: 1fr !important; }
   .pk-isometric .hide-s { display: none !important; }
@@ -304,8 +305,18 @@
   .pk-isometric .bd, .pk-isometric .car, .pk-isometric .tile, .pk-isometric .post-card, .pk-isometric .cols > div { margin-top: 0 !important; }
   .pk-isometric .arm { width: auto !important; }
   .pk-isometric .rw { height: auto; min-height: 74px; }
-  .pk-isometric .arm { position: relative; left: auto; right: auto; margin: 0 0 12px 50%; }
-  .pk-isometric .arm.l { margin: 0 50% 12px 0; }
+  .pk-isometric .post::before { left: 18px; }
+  .pk-isometric .post::after { left: 18px; }
+  .pk-isometric .arm, .pk-isometric .arm.l { position: relative; left: auto; right: auto; margin: 0 0 12px 36px; padding: 14px 46px 14px 20px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); transform-origin: 0 50%; }
+  .pk-isometric .arm > span, .pk-isometric .cols > * { min-width: 0; }
+  .pk-isometric .arm { flex-wrap: wrap; gap: 4px 14px; }
+  .pk-isometric .arm > span { flex: 1 1 130px; }
+  .pk-isometric .arm b { white-space: normal; font-size: 19px; }
+  .pk-isometric .scroll-x { -webkit-overflow-scrolling: touch; }
+  .pk-isometric .scroll-x::before { content: "Swipe to see more \2192" / ""; display: block; margin-bottom: 4px; font: 800 13px var(--pk-display); color: var(--pk-ink); }
+  @supports (animation-timeline: scroll()) {
+    .pk-isometric .scroll-x::before { opacity: 0; animation: pk-isometric-cue linear both; animation-timeline: scroll(nearest inline); }
+  }
   .pk-isometric .off, .pk-isometric .agroup, .pk-isometric .stack .blk, .pk-isometric .contact__side .blk { margin-left: 0 !important; margin-right: 0 !important; }
   .pk-isometric .stack .blk { width: auto !important; }
   .pk-isometric .feat { margin-left: 0; }

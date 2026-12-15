@@ -105,7 +105,8 @@
 .pk-journey .sign { width: 120px; height: 120px; border-radius: 50%; background: #fff; border: 12px solid var(--pk-accent); display: grid; place-items: center; align-content: center; text-align: center; font: 700 34px/1 var(--pk-body); color: var(--pk-ink); box-sizing: border-box; margin: 0 auto; }
 .pk-journey .sign small { display: block; font-size: 11px; font-weight: 600; }
 .pk-journey .sign--s { width: 96px; height: 96px; border-width: 9px; font-size: 30px; margin: 0; }
-.pk-journey .sign--ph { font-size: 22px; }
+.pk-journey .sign--ph { font-size: 15px; letter-spacing: .02em; }
+.pk-journey .sign--long { font-size: 24px; }
 .pk-journey .board { position: absolute; padding: 14px 20px; background: #fff; border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(0,0,0,.5); font: 700 20px var(--pk-body); color: var(--pk-ink); }
 .pk-journey .tilt-l { transform: rotate(-1.5deg); }
 .pk-journey .tilt-r { transform: rotate(1.5deg); }
@@ -561,6 +562,18 @@
   .pk-journey .team > div { margin-top: 0 !important; }
   .pk-journey .vday__item { height: auto; padding-bottom: 20px; }
   .pk-journey .feat img { height: 260px; }
+  /* wide fare / compare tables: scroll sideways inside the card */
+  .pk-journey .card--table { padding: 26px 20px; }
+  .pk-journey .tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .pk-journey .tbl th, .pk-journey .tbl td { white-space: nowrap; }
+  .pk-journey .cars2 > a { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .pk-journey .cars2 img { width: 100%; height: 110px; }
+  .pk-journey .cars2 b { font-size: 26px; line-height: 1.1; }
+  .pk-journey .seg label { flex: 1 1 auto; }
+  /* area map: bigger, pans sideways so the labels stay legible */
+  .pk-journey .mapcard { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-journey .mapcard svg { width: 580px; max-width: none; }
+  .pk-journey .seg span { padding: 11px 8px; white-space: nowrap; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-journey *, .pk-journey *::before, .pk-journey *::after { animation: none !important; transition: none !important; }

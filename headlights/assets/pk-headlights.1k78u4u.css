@@ -487,6 +487,16 @@
   .pk-headlights .pmap { height: 360px; }
   .pk-headlights .pmap__l b { font-size: 24px; }
   .pk-headlights .tb td { padding: 14px; }
+  /* wide fare / compare tables: scroll sideways inside their own box */
+  .pk-headlights .tb { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .pk-headlights .tb th, .pk-headlights .tb td { white-space: nowrap; }
+  .pk-headlights .tr { opacity: .45; }
+  /* area map: keep labels legible, pan sideways */
+  .pk-headlights .amap { padding: 60px 0 70px; }
+  .pk-headlights .amap__in { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-headlights .amap svg { width: 640px; max-width: none; }
+  .pk-headlights .amap__head, .pk-headlights .amap__note { padding: 0 20px; position: sticky; left: 0; max-width: calc(100vw - 40px); }
+  .pk-headlights .hero__lead { text-shadow: 0 1px 10px #070b14, 0 0 2px #070b14; }
   .pk-headlights .tb td:first-child { font-size: 20px; }
   .pk-headlights .stops { gap: 70px; margin-top: 70px; }
   .pk-headlights .road { display: none; }

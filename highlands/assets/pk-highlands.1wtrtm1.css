@@ -176,7 +176,7 @@
 .pk-highlands .hl-hero__in { position: relative; padding-top: 60px; padding-bottom: 120px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start; }
 .pk-highlands .hl-kick--hero { margin-bottom: 16px; }
 .pk-highlands .hl-hero h1 { font-size: clamp(60px, 7vw, 104px); line-height: .98; }
-.pk-highlands .hl-hero__text { margin-top: 24px; max-width: 470px; font-size: 19px; line-height: 1.6; color: #2f444e; }
+.pk-highlands .hl-hero__text { margin-top: 24px; max-width: 470px; font-size: 19px; line-height: 1.6; color: #2f444e; padding: 10px 16px; margin-left: -16px; border-radius: 10px; background: rgba(242,240,234,.85); }
 
 /* ---------- Inner hero ---------- */
 .pk-highlands .hl-phero { position: relative; background: linear-gradient(180deg, #f2f0ea, #dfe7e6 45%, #cfdcdc); }
@@ -526,12 +526,19 @@
   .pk-highlands .hl-post, .pk-highlands .hl-post.is-r { width: auto; margin-left: 0; }
   .pk-highlands .hl-steps__stage { height: auto; }
   .pk-highlands .hl-wm { position: static; width: auto; margin-bottom: 30px; }
-  .pk-highlands .hl-day__stage { width: auto; left: 0; margin-left: 0; height: auto; padding: 40px 30px; }
+  .pk-highlands .hl-day__stage { width: auto; left: 0; margin-left: 0; height: auto; padding: 60px 30px 40px; margin-top: 30px; background: #4a6650; border-radius: 50% 50% 0 0 / 40px 40px 0 0; }
   .pk-highlands .hl-day__stage svg, .pk-highlands .hl-day__line, .pk-highlands .hl-day__ico { display: none; }
   .pk-highlands .hl-day__t { position: static; width: auto; margin-bottom: 24px; }
   .pk-highlands .hl-arm { width: 100%; margin-left: 0; }
   .pk-highlands .hl-gal { height: 360px; }
   .pk-highlands .hl-sticky { position: static; }
+  .pk-highlands .cols > * { min-width: 0; }
+  .pk-highlands .hl-brown { padding: 26px 18px; }
+  .pk-highlands .hl-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-highlands .hl-tw::before { content: "Swipe to see more \2192" / ""; display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: inherit; opacity: .8; }
+  .pk-highlands .hl-tw table { min-width: 520px; }
+  .pk-highlands .hl-tw th, .pk-highlands .hl-tw td { white-space: nowrap; }
+  .pk-highlands .hl-tw tbody th { white-space: normal; min-width: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-highlands *, .pk-highlands *::before, .pk-highlands *::after { animation: none !important; transition: none !important; }

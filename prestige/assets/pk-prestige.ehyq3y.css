@@ -101,7 +101,7 @@
 .pk-prestige .strip::-webkit-scrollbar { height: 4px; }
 .pk-prestige .strip::-webkit-scrollbar-thumb { background: var(--pk-accent); }
 .pk-prestige .strip article { flex: 0 0 min(560px, 80vw); scroll-snap-align: start; }
-.pk-prestige .strip__img { overflow: hidden; height: 340px; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.pk-prestige .strip__img { display: block; overflow: hidden; height: 340px; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
 .pk-prestige .strip__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
 .pk-prestige .strip article:hover .strip__img img { transform: scale(1.05) translateX(-8px); }
 .pk-prestige .strip__meta { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 20px; }
@@ -363,6 +363,7 @@
 .pk-prestige .plist { display: grid; grid-template-columns: 1fr 1fr; gap: 50px 40px; }
 .pk-prestige .plist__a { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; color: var(--pk-ink); }
 .pk-prestige .plist__a:nth-child(even) { margin-top: 50px; }
+.pk-prestige .plist + .center { margin-top: 90px; }
 .pk-prestige .plist__pic { display: block; height: 170px; overflow: hidden; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
 .pk-prestige .plist__pic img { width: 100%; height: 100%; object-fit: cover; }
 .pk-prestige .plist__cat { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .2em; color: var(--pk-accent); }
@@ -462,6 +463,8 @@
   .pk-prestige .plist__a:nth-child(even), .pk-prestige .card3.is-low { margin-top: 0; }
   .pk-prestige .pics { height: 360px; }
   .pk-prestige .vrows__copy, .pk-prestige .vrows__row.is-flip .vrows__copy { padding: 24px var(--pk-gutter) 0; }
+  .pk-prestige .vrows__row.is-flip .vrows__copy { order: 2; }
+  .pk-prestige .plist + .center { margin-top: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-prestige *, .pk-prestige *::before, .pk-prestige *::after { animation: none !important; transition: none !important; }

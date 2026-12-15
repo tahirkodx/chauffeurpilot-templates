@@ -541,8 +541,8 @@
 .pk-county .abody__in > h2 { font-size: 28px; margin: 40px 0 12px; }
 .pk-county .abody__in blockquote { margin: 44px 0; padding: 10px 0 10px 40px; border-left: 4px solid var(--pk-accent); font: italic 400 28px/1.45 var(--pk-display); color: var(--pk-ink); }
 .pk-county .abody__in ul { margin: 0 0 18px; padding: 0; list-style: none; }
-.pk-county .abody__in li { display: flex; gap: 14px; align-items: flex-start; padding: 8px 0; }
-.pk-county .abody__in li::before { content: ""; margin-top: 9px; width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--pk-accent); }
+.pk-county .abody__in li { position: relative; display: block; padding: 8px 0 8px 26px; }
+.pk-county .abody__in li::before { content: ""; position: absolute; left: 0; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: var(--pk-accent); }
 .pk-county .abox { margin: 44px 0; padding: 30px; border-radius: 32px 32px 32px 8px; background: var(--pk-mint); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
 .pk-county .abox .h3 { flex: 1 1 320px; }
 .pk-county .share { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--pk-line-2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
@@ -649,6 +649,25 @@
   .pk-county .h2 { font-size: 30px; }
   .pk-county .amap { margin: 0; }
   .pk-county .vcard, .pk-county .tm, .pk-county .stat, .pk-county .sim__a, .pk-county .groups__grid > div, .pk-county .rposts a, .pk-county .circ { margin-top: 0 !important; }
+  /* wide tables scroll sideways; say so */
+  .pk-county .scroll-x { -webkit-overflow-scrolling: touch; }
+  .pk-county .scroll-x::before { content: "Swipe to see every car \2192"; position: sticky; left: 0; display: block; margin-bottom: 10px; font-size: 13px; font-weight: 800; color: var(--pk-muted-2); }
+  .pk-county .scroll-x .tb td, .pk-county .scroll-x .tb th { white-space: nowrap; }
+  /* other journeys: price drops under the text instead of squeezing it */
+  .pk-county .jl .st--c { flex-wrap: wrap; }
+  .pk-county .jl .st--c .st__body { flex: 1 1 160px; min-width: 0; }
+  .pk-county .jl .st--c .st__p { margin-left: 70px; }
+  /* where we go most: blob above the note, not on top of it */
+  .pk-county .most__art { height: auto; }
+  .pk-county .most__blob { position: relative; width: 100%; height: 220px; margin-bottom: 16px; }
+  .pk-county .most__art .bub { width: auto; }
+  /* contact form fits the phone */
+  .pk-county .cform { padding: 30px 16px 60px; }
+  .pk-county .cform__grid > * { min-width: 0; }
+  .pk-county .cform__card { padding: 24px 20px; }
+  .pk-county .tt { width: auto; }
+  .pk-county .tt label { flex: 1; text-align: center; }
+  .pk-county .tt span { padding: 10px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-county *, .pk-county *::before, .pk-county *::after { animation: none !important; transition: none !important; }

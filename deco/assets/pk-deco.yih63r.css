@@ -614,6 +614,27 @@
   .pk-deco .sky__bar { max-height: 300px; }
   .pk-deco .pull { margin: 40px 0; padding: 30px 10px; }
   .pk-deco .sec { padding: 80px 20px; }
+  /* "Which car do I need?": the fan drawing is hidden, so list the three answers */
+  .pk-deco .fan--choose { display: flex; flex-direction: column; align-items: center; gap: 28px; aspect-ratio: auto; margin-top: 34px; }
+  .pk-deco .fan--choose > svg { display: none; }
+  .pk-deco .fan--choose .lab { position: static; translate: none; white-space: normal; }
+  .pk-deco .fan--choose .lab b { margin-top: 6px; font-size: 32px; }
+  /* skyline chart: scroll sideways rather than spill off both edges */
+  .pk-deco .sky { justify-content: flex-start; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .pk-deco .sky > div { flex: 0 0 96px; }
+  .pk-deco .sky__p { font-size: 24px; }
+  .pk-deco .sky__t { letter-spacing: .1em; }
+  .pk-deco .sky__bar b { font-size: 17px; }
+  /* compare table already scrolls: fade the right edge as a cue */
+  .pk-deco .tbl-wrap { padding-right: 24px; -webkit-mask-image: linear-gradient(to left, transparent, #000 24px); mask-image: linear-gradient(to left, transparent, #000 24px); }
+  .pk-deco .tbl td, .pk-deco .tbl th { min-width: 96px; }
+  /* booking card: readable field labels and full-width extras */
+  .pk-deco .inv .fld { font-size: 13px; line-height: 1.6; letter-spacing: .2em; }
+  .pk-deco .inv .ck input { width: 18px; flex: none; }
+  .pk-deco .xtras > div { gap: 12px 24px; }
+  /* area map: larger, pans sideways so labels stay legible */
+  .pk-deco .mapbox { padding: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-deco .mapbox svg { width: 500px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-deco *, .pk-deco *::before, .pk-deco *::after { animation: none !important; transition: none !important; }

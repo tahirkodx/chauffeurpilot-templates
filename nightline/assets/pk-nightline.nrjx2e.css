@@ -78,7 +78,7 @@
 .pk-nightline .inkh { margin: 0; font: 400 min(clamp(110px, 16vw, 236px), var(--ink-max, 236px))/.86 var(--pk-display); letter-spacing: -.03em; }
 .pk-nightline .inkh--home { font-size: min(clamp(110px, 17vw, 250px), var(--ink-max, 250px)); line-height: .85; }
 .pk-nightline .inkh--row { font-size: min(clamp(72px, 9vw, 132px), var(--ink-max, 132px)); }
-.pk-nightline .ink { background-size: cover; background-position: center; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pk-nightline-pan 18s ease-in-out infinite alternate; }
+.pk-nightline .ink { background-size: cover; background-position: center; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.4); filter: brightness(1.35) saturate(1.1); animation: pk-nightline-pan 18s ease-in-out infinite alternate; }
 .pk-nightline .ink--flat { background-image: linear-gradient(100deg, var(--pk-accent), var(--pk-accent-2)); }
 .pk-nightline .line { transform-origin: left; animation: pk-nightline-glow 2.6s cubic-bezier(.4,.1,.2,1) both; animation-timeline: view(); animation-range: entry 15% cover 55%; }
 .pk-nightline .vline { transform-origin: top; animation: pk-nightline-glowy 2.6s cubic-bezier(.4,.1,.2,1) both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
@@ -452,7 +452,17 @@
   .pk-nightline .ftr__cols, .pk-nightline .jr__row, .pk-nightline .notes__a { grid-template-columns: 1fr !important; }
   .pk-nightline .h2 { font-size: 40px; }
   .pk-nightline .st, .pk-nightline .st--50, .pk-nightline .st--60, .pk-nightline .gline .st { margin-top: 0; }
-  .pk-nightline .inkh, .pk-nightline .inkh--home { font-size: min(22vw, var(--ink-max, 236px)); }
+  .pk-nightline .inkh, .pk-nightline .inkh--home { font-size: min(22vw, var(--ink-max, 236px), calc((100vw - 64px) / (var(--ink-len, 6) * .48))); }
+  .pk-nightline .inkh--row { font-size: min(18vw, var(--ink-max, 132px), calc((100vw - 130px) / (var(--ink-len, 6) * .48))); }
+  .pk-nightline .svc__row { padding: 26px 24px; border-radius: 40px; }
+  .pk-nightline .svc__row > * { min-width: 0; }
+  .pk-nightline .feat__a { height: 460px; border-radius: 36px; }
+  .pk-nightline .feat__c { left: 24px; right: 24px; bottom: 28px; }
+  .pk-nightline .feat__t { font-size: 32px; line-height: 1.08; }
+  .pk-nightline .feat__shade { background: linear-gradient(0deg, rgba(15,13,22,.96) 30%, rgba(15,13,22,.15) 95%); }
+  .pk-nightline .scroll-x { -webkit-overflow-scrolling: touch; }
+  .pk-nightline .scroll-x::before { content: "Swipe to see every car \2192"; position: sticky; left: 0; display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--pk-muted); }
+  .pk-nightline .pt th, .pk-nightline .pt td { white-space: nowrap; }
   .pk-nightline .qpill, .pk-nightline .news__in { border-radius: 36px; }
   .pk-nightline .vt__time, .pk-nightline .jr__p { text-align: left; }
   .pk-nightline .revcols__c { column-count: 1; }

@@ -311,14 +311,14 @@
 .pk-matchday .tick { display: flex; gap: 60px; width: max-content; white-space: nowrap; font-size: 20px; animation: pk-matchday-tick 40s linear infinite; }
 
 /* ---------- Home sections ---------- */
-.pk-matchday .fixtures { padding: 100px 0; }
+.pk-matchday .fixtures { padding-top: 100px; padding-bottom: 100px; }
 .pk-matchday .fixtures .fx--head { padding-top: 10px; }
 .pk-matchday .fixtures .note { color: #7d7a74; }
 .pk-matchday .venues { padding: 40px 0 110px; background: linear-gradient(180deg, #15151c, #1b1b24); }
 .pk-matchday .venues h2 { margin: 0 0 10px; }
 .pk-matchday .venues__p { margin: 0 0 36px; max-width: 560px; font-size: 17px; line-height: 1.6; }
 .pk-matchday .venues__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: start; }
-.pk-matchday .passes { padding: 110px 0 120px; }
+.pk-matchday .passes { padding-top: 110px; padding-bottom: 120px; }
 .pk-matchday .passes .chead { margin-bottom: 10px; }
 .pk-matchday .passes .chead p { margin: 16px auto 0; max-width: 520px; font-size: 17px; line-height: 1.6; }
 .pk-matchday .passes__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; align-items: start; }
@@ -329,7 +329,7 @@
 .pk-matchday .fares .chead h2 { font-size: 64px; }
 .pk-matchday .fares .chead p { margin: 14px auto 0; max-width: 560px; font-size: 17px; line-height: 1.6; }
 .pk-matchday .fares__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.pk-matchday .revs { padding: 110px 0 130px; }
+.pk-matchday .revs { padding-top: 110px; padding-bottom: 130px; }
 .pk-matchday .revs .head { margin-bottom: 50px; }
 .pk-matchday .revs .head p { max-width: none; color: var(--pk-cream); }
 .pk-matchday .revs .head .led { font-size: 34px; }
@@ -570,6 +570,7 @@
 .pk-matchday .apmap svg { display: block; width: 100%; height: auto; }
 
 /* ---------- small screens and reduced motion ---------- */
+@keyframes pk-matchday-cue { from { opacity: 1; } to { opacity: .25; } }
 @media (max-width: 860px) {
   .pk-matchday .cols, .pk-matchday .hero__in, .pk-matchday .phero__in--side, .pk-matchday .incl__in, .pk-matchday .incl__board,
   .pk-matchday .onb__in, .pk-matchday .onb__passes, .pk-matchday .places__in, .pk-matchday .story__in, .pk-matchday .careers__in,
@@ -587,6 +588,17 @@
   .pk-matchday .venue, .pk-matchday .which__c, .pk-matchday .agroup, .pk-matchday .lany { margin-top: 0 !important; padding-top: 0 !important; }
   .pk-matchday .gal { height: auto; }
   .pk-matchday .gal__b, .pk-matchday .gal__c { position: static; }
+  .pk-matchday .phero__in > *, .pk-matchday .cols > * { min-width: 0; }
+  .pk-matchday .phero h1 { font-size: clamp(44px, 12.4vw, 64px); overflow-wrap: break-word; }
+  .pk-matchday .board .led { overflow-wrap: anywhere; }
+  .pk-matchday .amap .board { overflow-x: auto; }
+  .pk-matchday .amap .wide > svg { display: block; width: 660px; max-width: none; height: auto; }
+  .pk-matchday .amap .wide::before { padding: 10px 14px 0; margin: 0; }
+  .pk-matchday .wide, .pk-matchday .lap__wide { -webkit-overflow-scrolling: touch; }
+  .pk-matchday .wide::before, .pk-matchday .lap__wide::before { content: "Swipe to see more \2192" / ""; display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pk-accent); }
+  @supports (animation-timeline: scroll()) {
+    .pk-matchday .wide::before, .pk-matchday .lap__wide::before { opacity: 0; animation: pk-matchday-cue linear both; animation-timeline: scroll(nearest inline); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-matchday *, .pk-matchday *::before, .pk-matchday *::after { animation: none !important; transition: none !important; }

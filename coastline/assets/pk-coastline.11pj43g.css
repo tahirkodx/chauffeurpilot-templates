@@ -537,7 +537,8 @@
 
 .pk-coastline .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
 .pk-coastline .stat { width: 200px; height: 200px; border-radius: 99px; display: grid; place-items: center; text-align: center; color: var(--pk-teal); }
-.pk-coastline .stat b { display: block; font: 600 40px/1 var(--pk-display); }
+.pk-coastline .stat > span { padding: 0 18px; }
+.pk-coastline .stat b { display: block; font: 600 32px/1.05 var(--pk-display); }
 .pk-coastline .stat span span { font-weight: 700; }
 .pk-coastline .stat--sand { background: var(--pk-sand); }
 .pk-coastline .stat--coral { background: var(--pk-coral); color: #fff; }
@@ -614,6 +615,12 @@
   .pk-coastline .prow, .pk-coastline .iline, .pk-coastline .card, .pk-coastline .steps__item, .pk-coastline .team__m, .pk-coastline .blist__a, .pk-coastline .sim__a { margin-left: 0 !important; margin-top: 0 !important; }
   .pk-coastline .blist__a, .pk-coastline .sim__a { flex-direction: column; align-items: flex-start; }
   .pk-coastline .wl { columns: 1; }
+  .pk-coastline .prow { flex-wrap: wrap; border-radius: 36px; padding: 14px 20px 14px 12px; }
+  .pk-coastline .prow__body { flex: 1 1 160px; min-width: 0; }
+  .pk-coastline .prow__p { margin-left: 74px; }
+  .pk-coastline .scroll { -webkit-overflow-scrolling: touch; }
+  .pk-coastline .scroll::before { content: "Swipe to see every car \2192"; position: sticky; left: 0; display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--pk-muted); }
+  .pk-coastline .scroll .tt td, .pk-coastline .scroll .tt th { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

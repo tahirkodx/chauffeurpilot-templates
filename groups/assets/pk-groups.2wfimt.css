@@ -172,6 +172,7 @@
 .pk-groups .scale--light .scale__label { color: var(--pk-ink); }
 .pk-groups .qform { position: relative; z-index: 3; max-width: 1100px; margin: -150px auto 0; padding: 24px 26px; background: #fff; box-shadow: 0 40px 70px -36px rgba(16,34,63,.6); grid-template-columns: 1.3fr 1.3fr 1fr 1fr auto; gap: 14px; align-items: end; font-size: 12px; font-weight: 700; color: var(--pk-muted-2); border-top: 6px solid var(--pk-accent); }
 .pk-groups .qform--strip { margin-top: -130px; }
+.pk-groups .sk-item + .qform--strip { margin-top: 30px; margin-bottom: 50px; }
 .pk-groups .qform__go { height: 46px; padding: 0 24px; font-size: 15px; }
 
 /* ---------- inner heroes ---------- */
@@ -362,8 +363,8 @@
 .pk-groups .abody > h2 { font-size: 40px; margin: 44px 0 12px; }
 .pk-groups .abody > blockquote { margin: 44px 0; padding: 6px 0 6px 34px; border-left: 8px solid var(--pk-accent); font: 800 40px/1.02 var(--pk-display); text-transform: uppercase; color: var(--pk-ink); }
 .pk-groups .abody > ul { margin: 0; padding: 0; list-style: none; }
-.pk-groups .abody > ul li { display: flex; gap: 14px; align-items: flex-start; padding: 7px 0; }
-.pk-groups .abody > ul li > span { margin-top: 8px; width: 16px; height: 12px; flex: none; background: var(--pk-accent); clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%); }
+.pk-groups .abody > ul li { position: relative; display: block; padding: 7px 0 7px 30px; }
+.pk-groups .abody > ul li > span { position: absolute; left: 0; top: 15px; width: 16px; height: 12px; background: var(--pk-accent); clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%); }
 .pk-groups .abox { margin: 44px -30px; padding: 34px 40px; background: var(--pk-ink); color: var(--pk-on-dark); clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
 .pk-groups .abox__t { margin: 0 0 18px; font: 800 32px/1.05 var(--pk-display); text-transform: uppercase; color: #fff; }
 .pk-groups .share { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--pk-line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
@@ -495,6 +496,11 @@
   .pk-groups .h2 { font-size: 40px; }
   .pk-groups .nums { flex-wrap: wrap; row-gap: 14px; }
   .pk-groups .abox { margin-left: 0; margin-right: 0; }
+  .pk-groups .sized { grid-template-columns: 1fr !important; }
+  .pk-groups .sized .sk { height: 220px !important; }
+  .pk-groups .scroll-x { -webkit-overflow-scrolling: touch; }
+  .pk-groups .scroll-x::before { content: "Swipe to see every vehicle \2192"; position: sticky; left: 0; display: block; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--pk-muted-2); }
+  .pk-groups .scroll-x .tb th, .pk-groups .scroll-x .tb td { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

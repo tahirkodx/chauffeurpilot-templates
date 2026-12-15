@@ -205,6 +205,7 @@
 
 /* ---------- Quote strip (overlaps the hero) ---------- */
 .pk-gulf .qstrip { position: relative; margin-top: -90px; z-index: 2; }
+.pk-gulf .sk-item + .qstrip { margin-top: 0; padding-top: 40px; } /* only tuck under the hero, never over added content */
 .pk-gulf .qstrip form { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr .8fr auto; gap: 14px; align-items: end; padding: 26px 30px; background: var(--pk-plum); border: 1px solid rgba(224,178,87,.45); border-radius: 6px; box-shadow: 0 30px 60px -30px #000; }
 .pk-gulf .qstrip__t { grid-column: 1 / -1; margin: 0; font: 600 22px var(--pk-display); color: #fff; }
 
@@ -312,6 +313,12 @@
 .pk-gulf .jrn__note { margin: 18px 0 0; font-size: 14px; }
 .pk-gulf .plist { position: relative; max-width: 1100px; margin: 0 auto; }
 .pk-gulf .plist__note { margin: 20px 0 0; font-size: 14px; }
+
+/* Mixed Arabic / English copy: let each paragraph take its direction from its own first letter,
+   so English sentences keep their full stop at the end instead of flipping it to the front. */
+.pk-gulf :is(p, h1, h2, h3, h4, li, blockquote, dd, .lead, .bfeat__t, .post__d, .sub) { unicode-bidi: plaintext; }
+/* keep the right-to-left alignment of the layout (start/end measured against the parent, not the sentence) */
+:where(.pk-gulf) :where(p, h1, h2, h3, h4, li, blockquote, dd, .lead, .bfeat__t, .post__d, .sub) { text-align: -webkit-match-parent; text-align: match-parent; }
 
 /* ---------- Fare table ---------- */
 .pk-gulf .ftab { padding-top: 100px; padding-bottom: 40px; }
@@ -644,6 +651,20 @@
   .pk-gulf .vdet__gal { grid-template-rows: 200px 200px; }
   .pk-gulf .ideal .di { columns: 1; }
   .pk-gulf .tb { font-size: 14px; }
+  /* fare / compare tables: scroll sideways (starts at the right in RTL), fade the far edge */
+  .pk-gulf .tb { display: block; width: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-left: 24px; -webkit-mask-image: linear-gradient(to right, transparent, #000 24px); mask-image: linear-gradient(to right, transparent, #000 24px); }
+  .pk-gulf .tb th, .pk-gulf .tb td { white-space: nowrap; }
+  .pk-gulf .tb thead th { font-size: 17px; }
+  .pk-gulf .h1, .pk-gulf .phero--sky .h1, .pk-gulf .ahead .h1 { font-size: min(56px, 13.5vw); overflow-wrap: break-word; }
+  .pk-gulf .rel2__it { grid-template-columns: 130px minmax(0, 1fr); gap: 18px; }
+  .pk-gulf .rel2__it .am { height: 170px; }
+  .pk-gulf .stats__row { gap: 34px 40px; }
+  .pk-gulf .stats__row .dia { width: 116px; height: 116px; }
+  .pk-gulf .stats__row .dia:nth-child(even) { margin-top: 50px; }
+  .pk-gulf .cform > :has(select) { grid-column: 1 / -1; }
+  /* area map: larger, pans sideways so the labels stay legible */
+  .pk-gulf .amap__box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-gulf .amap__box svg { width: 560px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-gulf *, .pk-gulf *::before, .pk-gulf *::after, .pk-gulf .lat { animation: none !important; transition: none !important; }

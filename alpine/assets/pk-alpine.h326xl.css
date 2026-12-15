@@ -459,7 +459,7 @@
   .pk-alpine .cols, .pk-alpine .night__grid--side, .pk-alpine .hero .night__grid, .pk-alpine .split2, .pk-alpine .hairpin, .pk-alpine .gons, .pk-alpine .gons--2,
   .pk-alpine .two, .pk-alpine .notes__grid, .pk-alpine .faqgrid, .pk-alpine .stamps, .pk-alpine .stamps--3, .pk-alpine .vrow, .pk-alpine .vgal,
   .pk-alpine .countries, .pk-alpine .feat, .pk-alpine .bp, .pk-alpine .rposts, .pk-alpine .story, .pk-alpine .stats, .pk-alpine .contact,
-  .pk-alpine .ftr__cols, .pk-alpine .trail__cards, .pk-alpine .pass__grid { grid-template-columns: 1fr !important; }
+  .pk-alpine .ftr__cols, .pk-alpine .trail__cards, .pk-alpine .pass__grid { grid-template-columns: minmax(0, 1fr) !important; }
   .pk-alpine .hide-s { display: none !important; }
   .pk-alpine .pass::after { display: none; }
   .pk-alpine .h2 { font-size: 42px; }
@@ -467,6 +467,8 @@
   .pk-alpine .sticky { position: static; }
   .pk-alpine .feat .q { margin: -60px 16px 0; }
   .pk-alpine .bp--r { text-align: left; }
+  .pk-alpine .bp { gap: 16px; }
+  .pk-alpine .bp > :has(img), .pk-alpine .bp > img { order: -1; }
   .pk-alpine .bp::after, .pk-alpine .bplist__line { display: none; }
   .pk-alpine .trail__cards > *, .pk-alpine .rposts a, .pk-alpine .notes__grid .q { margin-top: 0 !important; }
   .pk-alpine .vgal__side { margin-top: 0; }
@@ -476,6 +478,24 @@
   .pk-alpine .sign { grid-template-columns: 1fr auto; padding-right: 54px; }
   .pk-alpine .sign .t { display: none; }
   .pk-alpine .askform, .pk-alpine .qsign { display: grid; grid-template-columns: 1fr; padding-right: 60px; }
+  /* big stretched capitals: narrower and smaller on phones so whole words fit */
+  .pk-alpine .h2 { font-size: clamp(30px, 9.6vw, 42px); font-stretch: 100%; overflow-wrap: break-word; }
+  .pk-alpine .night h1 { font-size: clamp(32px, 10.4vw, 52px); font-stretch: 100%; overflow-wrap: break-word; }
+  .pk-alpine .incl__h { font-size: clamp(30px, 9.6vw, 42px); font-stretch: 100%; overflow-wrap: break-word; }
+  .pk-alpine .h2[style*="font-size"] { font-size: clamp(30px, 9.6vw, 42px) !important; }
+  /* departure-board tables already scroll: fade the right edge as a cue */
+  .pk-alpine .scrollx { padding-right: 24px; -webkit-mask-image: linear-gradient(to left, transparent, #000 24px); mask-image: linear-gradient(to left, transparent, #000 24px); }
+  .pk-alpine .brd td, .pk-alpine .brd th { white-space: nowrap; }
+  /* chairlift steps: drop the cable drawing and stack the chairs */
+  .pk-alpine .lift { height: auto !important; display: grid; gap: 34px; }
+  .pk-alpine .lift > svg { display: none; }
+  .pk-alpine .chair { position: static; width: auto; margin: 0; }
+  /* peaks chooser: labels as a list above the mountain drawing */
+  .pk-alpine .peaks { aspect-ratio: auto; display: flex; flex-direction: column; gap: 22px; }
+  .pk-alpine .peaks > svg { position: static; order: 9; height: auto; }
+  .pk-alpine .peaks__lbl { position: static; translate: none; white-space: normal; }
+  .pk-alpine .peaks__lbl b { font-size: 22px; font-stretch: 100%; }
+  .pk-alpine .cta h2, .pk-alpine .cta--home h2 { font-size: clamp(32px, 10.4vw, 54px); font-stretch: 100%; overflow-wrap: break-word; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-alpine *, .pk-alpine *::before, .pk-alpine *::after { animation: none !important; transition: none !important; }

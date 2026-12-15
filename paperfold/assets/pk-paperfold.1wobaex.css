@@ -52,7 +52,7 @@
 @keyframes pk-paperfold-dash { to { stroke-dashoffset: -40 } }
 @keyframes pk-paperfold-drift { 0%, 100% { translate: 0 0; rotate: -4deg } 50% { translate: 0 -14px; rotate: 3deg } }
 @keyframes pk-paperfold-sway { 0%, 100% { rotate: var(--t, 0deg) } 50% { rotate: calc(var(--t, 0deg) * -1) } }
-@keyframes pk-paperfold-letter { 0%, 40% { translate: 0 0 } 100% { translate: 0 -170px } }
+@keyframes pk-paperfold-letter { 0%, 30% { translate: 0 0 } 100% { translate: 0 -186px } }
 @keyframes pk-paperfold-flap { 0% { rotate: x 0deg; z-index: 4 } 50% { z-index: 4 } 51%, 100% { rotate: x 180deg; z-index: 0 } }
 @keyframes pk-paperfold-pulse { 0%, 100% { r: 34px } 50% { r: 54px } }
 .pk-paperfold .r { animation: pk-paperfold-rise .9s cubic-bezier(.2,.7,.2,1) both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
@@ -220,7 +220,7 @@
 .pk-paperfold .env { position: relative; height: 220px; margin-top: 200px; }
 .pk-paperfold .env > div { position: absolute; border-radius: 6px; }
 .pk-paperfold .env .back { inset: 0; background: #d9c39c; }
-.pk-paperfold .env .lt { left: 18px; right: 18px; bottom: 10px; height: 200px; padding: 20px 22px; background: var(--pk-paper); box-shadow: 0 2px 6px rgba(0,0,0,.08); z-index: 1; animation: pk-paperfold-letter 1s ease both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
+.pk-paperfold .env .lt { left: 18px; right: 18px; bottom: 10px; height: 200px; padding: 20px 22px; background: var(--pk-paper); box-shadow: 0 2px 6px rgba(0,0,0,.08); z-index: 1; animation: pk-paperfold-letter 1s ease both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
 .pk-paperfold .env .fr { inset: 0; z-index: 2; background: linear-gradient(160deg, #ead7b3, #dcc49b); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
 .pk-paperfold .env .fl { left: 0; right: 0; top: 0; height: 56%; z-index: 4; background: linear-gradient(180deg, #cdb385, #e3cda5); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; animation: pk-paperfold-flap .8s ease both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
 .pk-paperfold .env .lt p { margin: 0 0 8px; }
@@ -230,7 +230,8 @@
 .pk-paperfold .score b.t { color: #00a96e; }
 .pk-paperfold .lined { position: relative; padding: 30px 28px 24px; background: var(--pk-paper) repeating-linear-gradient(180deg, transparent 0 29px, #efe6d4 29px 30px); box-shadow: 0 14px 22px -12px rgba(60,40,20,.4); }
 .pk-paperfold .lined__rib { position: absolute; right: 16px; top: -10px; width: 40px; height: 50px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
-.pk-paperfold .nlenv { position: relative; max-width: 620px; margin: 0 auto; height: 330px; }
+.pk-paperfold .nlenv { position: relative; max-width: 620px; margin: 0 auto; padding-bottom: 80px; }
+.pk-paperfold .nlenv .btn { position: relative; z-index: 3; }
 
 /* ---------- Sticky notes ---------- */
 .pk-paperfold .sticky { position: relative; padding: 34px 28px 30px; box-shadow: 0 14px 22px -12px rgba(60,40,20,.4); }
@@ -321,6 +322,7 @@
 .pk-paperfold .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- small screens and reduced motion ---------- */
+@keyframes pk-paperfold-cue { from { opacity: 1; } to { opacity: .25; } }
 @media (max-width: 860px) {
   .pk-paperfold .cols { grid-template-columns: 1fr !important; }
   .pk-paperfold .hide-s { display: none !important; }
@@ -334,9 +336,21 @@
   .pk-paperfold .hero h1 { font-size: 54px !important; }
   .pk-paperfold .collage { height: auto !important; }
   .pk-paperfold .collage > div { position: static; width: auto !important; margin-bottom: 16px; }
+  .pk-paperfold .cols > * { min-width: 0; }
+  .pk-paperfold .ticket__stub { width: 76px; padding: 14px 8px; font-size: 12px; }
+  .pk-paperfold .ticket__main { min-width: 0; flex-wrap: wrap; gap: 4px 12px; padding: 14px 16px; }
+  .pk-paperfold .ticket__main > * { min-width: 0; }
+  .pk-paperfold .wide { -webkit-overflow-scrolling: touch; }
+  .pk-paperfold .wide > .map { zoom: .56; }
+  .pk-paperfold .wide::before { content: "Swipe to see more \2192" / ""; display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--pk-accent); }
+  @supports (animation-timeline: scroll()) {
+    .pk-paperfold .wide::before { opacity: 0; animation: pk-paperfold-cue linear both; animation-timeline: scroll(nearest inline); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-paperfold *, .pk-paperfold *::before, .pk-paperfold *::after { animation: none !important; transition: none !important; }
+  .pk-paperfold .env .lt { translate: 0 -186px; }
+  .pk-paperfold .env .fl { rotate: x 180deg; z-index: 0; }
 }
 
 /* ---------- Mobile menu ---------- */

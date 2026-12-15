@@ -122,6 +122,7 @@ a.plq:hover { color: var(--pk-accent); }
 
 /* Ledger table */
 .pk-crest .ledcard { padding: 34px 30px; }
+.pk-crest .led__wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .pk-crest .led { width: 100%; border-collapse: collapse; font-size: 19px; }
 .pk-crest .led caption { caption-side: top; text-align: left; padding: 0 18px 16px; font: 400 12px var(--pk-caps); letter-spacing: .18em; text-transform: uppercase; color: var(--pk-muted); }
 .pk-crest .led th { font: 500 12px var(--pk-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--pk-accent); text-align: left; padding: 14px 18px; border-bottom: 3px double var(--pk-accent); }
@@ -440,7 +441,7 @@ a.plq:hover { color: var(--pk-accent); }
 .pk-crest .ledger .w { max-width: 1080px; }
 .pk-crest .ledger .h2c { margin-bottom: 30px; }
 .pk-crest .ledger fieldset { margin: 0 0 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.pk-crest .ledger legend { position: absolute; left: -9999px; }
+.pk-crest .ledger legend { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .pk-crest .entries { border-top: 3px double var(--pk-rule); }
 .pk-crest .entry { display: grid; grid-template-columns: 150px 140px 1fr; gap: 40px; align-items: center; padding: 34px 0; border-bottom: 1px solid #cdbd9c; color: var(--pk-muted); }
 .pk-crest a.entry { color: var(--pk-muted); }
@@ -547,18 +548,35 @@ a.plq:hover { color: var(--pk-accent); }
   .pk-crest .fline__row, .pk-crest .vrow, .pk-crest .extras__grid, .pk-crest .gal__grid, .pk-crest .ideal, .pk-crest .parish__grid,
   .pk-crest .feat__grid, .pk-crest .entry, .pk-crest .news__card, .pk-crest .relp__grid, .pk-crest .story__grid, .pk-crest .stats__grid,
   .pk-crest .contact__grid, .pk-crest .contact__form, .pk-crest .qform, .pk-crest .qstrip__f, .pk-crest .ftr__cols { grid-template-columns: 1fr !important; }
-  .pk-crest .nav, .pk-crest .tree, .pk-crest .wave > svg, .pk-crest .steps > svg, .pk-crest .fline__rule { display: none; }
+  .pk-crest .nav, .pk-crest .tree > svg, .pk-crest .wave > svg, .pk-crest .steps > svg, .pk-crest .fline__rule { display: none; }
   .pk-crest .patent__row, .pk-crest .vrow { margin: 0 !important; }
   .pk-crest .patent__row + .patent__row, .pk-crest .vrow + .vrow { margin-top: 140px !important; }
   .pk-crest .wave__cols > *, .pk-crest .steps__cols > *, .pk-crest .extras__grid > *, .pk-crest .cameos > *, .pk-crest .letters__grid > * { margin-top: 0 !important; }
   .pk-crest .gal__side { margin-top: 0; }
   .pk-crest .fan { height: auto; }
   .pk-crest .fan .cc { position: relative; left: auto; bottom: auto; margin: 20px auto; rotate: 0deg !important; }
+  .pk-crest .fan .cc { display: block; width: auto; max-width: 340px; height: auto; padding: 28px 24px; translate: none; }
+  .pk-crest .tree { height: auto; }
+  .pk-crest .vrow__card { padding: 50px 22px 34px; }
+  .pk-crest .vrow__card h2 { font-size: 40px; }
+  .pk-crest .vrow__seal { top: 16px; right: 12px; }
+  .pk-crest .vrow__seal .seal { width: 58px; height: 58px; }
+  .pk-crest .vrow__cap { gap: 18px; }
+  .pk-crest .tree__top { position: static; translate: none; margin-bottom: 6px; }
+  .pk-crest .tree__opt { position: relative; left: auto !important; top: auto; width: auto; max-width: 320px; margin: 0 auto; padding-top: 40px; }
+  .pk-crest .tree__opt::before { content: ""; position: absolute; left: 50%; top: 4px; height: 30px; border-left: 3px solid #b08d3c; }
+  .pk-crest .tree__opt > p:first-child { margin-bottom: 14px; }
   .pk-crest .h2c h2, .pk-crest .h2l, .pk-crest .tariff h2, .pk-crest .letters__head h2, .pk-crest .env h2 { font-size: 42px; }
   .pk-crest .hist h2, .pk-crest .incl__h h2 { font-size: 60px; }
   .pk-crest .entry__d { text-align: left; }
   .pk-crest .entry .oval { width: 140px; }
   .pk-crest .parish__col + .parish__col { border-left: 0; }
+  .pk-crest .two > *, .pk-crest .tariff .two > * { min-width: 0; }
+  .pk-crest .ledcard { padding: 24px 14px; }
+  .pk-crest .led { font-size: 16px; }
+  .pk-crest .led th, .pk-crest .led td { padding: 12px 10px; }
+  .pk-crest .led td.f { font-size: 19px; }
+  .pk-crest .led caption { padding: 0 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-crest *, .pk-crest *::before, .pk-crest *::after { animation: none !important; transition: none !important; }
