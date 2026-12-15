@@ -1,0 +1,558 @@
+/* Riviera: sea-and-sun Côte d'Azur. Awning stripes, parasols, life rings, portholes, bunting, EN/FR/IT chips. */
+.pk-riviera{
+  --pk-ink:#0d2a4a;--pk-blue:#1f6fb2;--pk-accent:#d8453a;--pk-sun:#f6b23c;--pk-teal:#2aa39a;
+  --pk-sand:#fbf6ec;--pk-paper:#fffdf8;--pk-text:#3b4a5e;--pk-muted:#6b7686;--pk-deep:#22384f;
+  --pk-sky:#9fd3ee;--pk-mist:#d9eef6;--pk-dune:#f4e6c8;--pk-dune2:#efe2c2;--pk-dash:#d9c89f;
+  --pk-head:'Italiana',serif;--pk-body:'Jost',system-ui,sans-serif;
+  background:var(--pk-sand);color:var(--pk-text);font-family:var(--pk-body);font-weight:400;overflow:hidden
+}
+.pk-riviera a{color:var(--pk-blue);text-decoration:none}
+.pk-riviera .en,.pk-riviera .fr,.pk-riviera .it{display:none}
+.pk-riviera:has(#rv-lg-en:checked) .en,.pk-riviera:has(#rv-lg-fr:checked) .fr,.pk-riviera:has(#rv-lg-it:checked) .it{display:inline}
+.pk-riviera:not(:has(#rv-lg-en)) .en{display:inline}
+.pk-riviera:has(#rv-lg-en:checked) label[for=rv-lg-en],.pk-riviera:has(#rv-lg-fr:checked) label[for=rv-lg-fr],.pk-riviera:has(#rv-lg-it:checked) label[for=rv-lg-it]{background:#fff;color:var(--pk-ink)}
+.pk-riviera .lgr{position:absolute;opacity:0;pointer-events:none}
+.pk-riviera .chip{display:inline-block;padding:3px 10px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.08em;cursor:pointer;transition:background .3s,color .3s}
+.pk-riviera .h{font-family:var(--pk-head);font-weight:400;color:var(--pk-ink);letter-spacing:.01em}
+
+@keyframes pk-riviera-rise{from{opacity:0;translate:0 30px}to{opacity:1;translate:none}}
+@keyframes pk-riviera-sea{to{transform:translateX(-240px)}}
+@keyframes pk-riviera-stripe{to{background-position:60px 0}}
+@keyframes pk-riviera-bob{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 6px;rotate:3deg}}
+@keyframes pk-riviera-sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes pk-riviera-rays{to{rotate:360deg}}
+@keyframes pk-riviera-gull{from{translate:-120px 0}to{translate:1600px -60px}}
+@keyframes pk-riviera-awn{0%,100%{rotate:x 0deg}50%{rotate:x 14deg}}
+@keyframes pk-riviera-rip{0%,100%{scale:1 1;translate:0 0}50%{scale:1.02 .96;translate:3px 0}}
+@keyframes pk-riviera-tour{0%{offset-distance:0%}100%{offset-distance:100%}}
+@keyframes pk-riviera-glint{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes pk-riviera-flag{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+
+.pk-riviera .r{animation:pk-riviera-rise .9s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 26%}
+.pk-riviera .wv{animation:pk-riviera-sea 7s linear infinite}
+.pk-riviera .wv--slow{animation-duration:11s;animation-direction:reverse}
+.pk-riviera .wv--9{animation-duration:9s}
+.pk-riviera .wv--5{animation-duration:5s}
+.pk-riviera .boat{transform-box:fill-box;transform-origin:50% 100%;animation:pk-riviera-bob 5s ease-in-out infinite}
+.pk-riviera .gull{animation:pk-riviera-gull 26s linear infinite}
+.pk-riviera .rays{animation:pk-riviera-rays 60s linear infinite}
+.pk-riviera .glint{animation:pk-riviera-glint 3s infinite}
+.pk-riviera .flags{transform-origin:50% 0;animation:pk-riviera-flag 4s ease-in-out infinite}
+.pk-riviera .wrap{max-width:1260px;margin:0 auto;padding-left:30px;padding-right:30px}
+.pk-riviera .k{margin:0 0 10px;font-weight:600;font-size:13px;letter-spacing:.26em;color:var(--pk-accent)}
+.pk-riviera .k--sun{color:var(--pk-sun)}
+.pk-riviera .h2{margin:0;font-size:64px;line-height:1}
+.pk-riviera .h2--68{font-size:68px}
+.pk-riviera .lead{margin:0;font-size:18px;line-height:1.6}
+.pk-riviera .center{text-align:center}
+.pk-riviera .muted{color:var(--pk-muted)}
+.pk-riviera .in{width:100%;box-sizing:border-box;margin-top:5px;padding:12px 13px;border:1px solid #d7cdb8;border-radius:10px;background:var(--pk-paper);color:var(--pk-ink);font:400 15px var(--pk-body);outline:0}
+.pk-riviera .in:focus{border-color:var(--pk-blue)}
+.pk-riviera .awning{height:46px;background:repeating-linear-gradient(90deg,var(--pk-accent) 0 30px,#fff 30px 60px);border-radius:14px 14px 0 0;animation:pk-riviera-stripe 6s linear infinite}
+.pk-riviera .awning.b{background:repeating-linear-gradient(90deg,var(--pk-blue) 0 30px,#fff 30px 60px)}
+.pk-riviera .scal{height:15px;background:radial-gradient(circle at 15px 0,var(--pk-accent) 14px,transparent 15px),radial-gradient(circle at 45px 0,#fff 14px,transparent 15px);background-size:60px 15px;transform-origin:50% 0;animation:pk-riviera-awn 4s ease-in-out infinite,pk-riviera-stripe 6s linear infinite}
+.pk-riviera .scal.b{background:radial-gradient(circle at 15px 0,var(--pk-blue) 14px,transparent 15px),radial-gradient(circle at 45px 0,#fff 14px,transparent 15px);background-size:60px 15px}
+.pk-riviera .para{display:block;margin:0 auto;transform-origin:50% 100%;animation:pk-riviera-sway 6s ease-in-out infinite}
+.pk-riviera .btn{display:inline-block;padding:15px 28px;border:0;border-radius:999px;background:var(--pk-accent);color:#fff;font:600 16px var(--pk-body);cursor:pointer;transition:background .3s}
+.pk-riviera .btn:hover{background:var(--pk-ink)}
+.pk-riviera .btn.bl{background:var(--pk-blue)}
+.pk-riviera .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;font-size:14px;font-weight:500}
+.pk-riviera .crumb a{color:var(--pk-ink)}
+.pk-riviera .crumb b{font-weight:600;color:var(--pk-accent)}
+.pk-riviera .crumb svg{flex:none}
+.pk-riviera .arch{display:block;width:100%;object-fit:cover;border-radius:999px 999px 0 0}
+.pk-riviera .arch--framed{border:10px solid var(--pk-paper);box-sizing:border-box;box-shadow:0 24px 40px rgba(13,42,74,.22)}
+.pk-riviera .deck{height:10px;background:repeating-linear-gradient(90deg,#8a6a43 0 40px,#6e5233 40px 42px)}
+.pk-riviera .quay img.ref{display:block;width:100%;height:120px;object-fit:cover;object-position:50% 100%;transform:scaleY(-1);opacity:.35;filter:blur(2px) saturate(1.3);-webkit-mask:linear-gradient(0deg,transparent,#000);mask:linear-gradient(0deg,transparent,#000)}
+.pk-riviera .quay .w{overflow:hidden;animation:pk-riviera-rip 3s ease-in-out infinite}
+.pk-riviera .quay .main{display:block;width:100%;height:250px;object-fit:cover;border-radius:120px 120px 0 0;transition:scale .6s}
+.pk-riviera .quay:hover .main{scale:1.03}
+.pk-riviera .quay h3{margin:-60px 0 6px;position:relative;font-size:34px;color:#fff}
+.pk-riviera .quay p{margin:0;position:relative}
+.pk-riviera .quay .qp{margin:6px 0 0;color:var(--pk-sun);font-weight:600}
+.pk-riviera .port{position:relative;aspect-ratio:1;border-radius:50%;padding:16px;background:conic-gradient(#c9a45c,#f3dc9b,#a8843d,#f3dc9b,#c9a45c);box-shadow:0 20px 40px rgba(13,42,74,.25)}
+.pk-riviera .port>div{position:relative;height:100%;border-radius:50%;overflow:hidden;background:var(--pk-ink);display:grid;place-items:center;text-align:center;outline:2px dashed rgba(243,220,155,.4);outline-offset:-10px}
+.pk-riviera .port .water{position:absolute;left:0;bottom:0;width:720px;height:70px;animation:pk-riviera-sea 5s linear infinite}
+.pk-riviera .port img{width:100%;height:100%;object-fit:cover}
+.pk-riviera .port__q{position:relative;padding:0 40px;color:#e3edf6}
+.pk-riviera .port__q .st{margin:0 0 8px;color:var(--pk-sun);letter-spacing:.2em}
+.pk-riviera .port__q .st.tp{color:#00c584}
+.pk-riviera .port__q .q{margin:0 0 12px;font-size:17px;line-height:1.5}
+.pk-riviera .port__q .by{margin:0;font-size:13px;color:var(--pk-sky)}
+.pk-riviera .ring{display:inline-block;flex:none;position:relative;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--pk-accent) 0 45deg,#fff 0 90deg,var(--pk-accent) 0 135deg,#fff 0 180deg,var(--pk-accent) 0 225deg,#fff 0 270deg,var(--pk-accent) 0 315deg,#fff 0);box-shadow:0 10px 20px rgba(13,42,74,.18);transition:rotate 1.2s cubic-bezier(.2,.7,.2,1)}
+.pk-riviera .ring::after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--pk-sand);box-shadow:inset 0 2px 6px rgba(0,0,0,.15)}
+.pk-riviera .ring svg{position:absolute;inset:0;margin:auto;z-index:1;color:var(--pk-ink)}
+.pk-riviera .lr:hover .ring{rotate:180deg}
+.pk-riviera .chair{flex:none;width:58px;align-self:stretch;min-height:110px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--c,var(--pk-accent)) 0 9px,#fff 9px 18px);box-shadow:inset 0 -14px 0 rgba(13,42,74,.12)}
+.pk-riviera .lounger{display:flex;gap:26px;align-items:stretch;padding:24px 0;border-bottom:1.5px dashed var(--pk-dash);color:inherit;transition:translate .4s}
+.pk-riviera .lounger:hover{translate:12px 0}
+.pk-riviera .pebble{padding:26px 28px;background:var(--pk-paper);box-shadow:0 14px 30px rgba(13,42,74,.1)}
+.pk-riviera .carte{background:var(--pk-paper);border-radius:0 0 18px 18px;box-shadow:0 26px 40px rgba(13,42,74,.15);margin-top:-15px;padding:40px 36px 30px}
+.pk-riviera .carte__t{margin:0 0 14px;font-size:40px;text-align:center}
+.pk-riviera .carte__n{margin:18px 0 0;font-size:14px;color:var(--pk-muted);text-align:center}
+.pk-riviera .shade{filter:drop-shadow(0 26px 40px rgba(13,42,74,.18))}
+.pk-riviera .shade--deep{filter:drop-shadow(0 26px 40px rgba(13,42,74,.25))}
+.pk-riviera .tbl{width:100%;border-collapse:collapse;font-size:16px;color:var(--pk-ink)}
+.pk-riviera .tbl th,.pk-riviera .tbl td{padding:15px 18px;text-align:left;border-bottom:1px dotted #cdbf9c}
+.pk-riviera .tbl thead th{font:400 24px var(--pk-head);color:var(--pk-ink);border-bottom:2px solid var(--pk-ink)}
+.pk-riviera .tbl thead th small{display:block;font:500 13px var(--pk-body);color:var(--pk-accent)}
+.pk-riviera .tbl tbody th{font-weight:500}
+.pk-riviera .tbl tbody th small{display:block;font-size:13px;color:var(--pk-muted);font-weight:400}
+.pk-riviera .tbl tbody tr{transition:background .3s}
+.pk-riviera .tbl tbody tr:hover{background:var(--pk-mist)}
+.pk-riviera .faq details{position:relative;margin:0 0 12px;padding:0 26px 0 34px;border-radius:14px;background:var(--pk-paper);box-shadow:0 8px 20px rgba(13,42,74,.06);overflow:hidden}
+.pk-riviera .faq details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(180deg,var(--pk-blue) 0 8px,#fff 8px 16px)}
+.pk-riviera .faq details:nth-child(even)::before{background:repeating-linear-gradient(180deg,var(--pk-accent) 0 8px,#fff 8px 16px)}
+.pk-riviera .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:400 28px/1.15 var(--pk-head);color:var(--pk-ink)}
+.pk-riviera .faq summary::-webkit-details-marker{display:none}
+.pk-riviera .faq summary::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--pk-sun);box-shadow:0 0 0 6px rgba(246,178,60,.25);transition:scale .4s}
+.pk-riviera .faq details[open] summary::after{scale:.55}
+.pk-riviera .faq details p{margin:0 0 22px;max-width:760px;font-size:16px;line-height:1.65}
+.pk-riviera .ic{flex:none}
+.pk-riviera .tr{display:flex;gap:16px;align-items:flex-start}
+.pk-riviera .tr b{color:var(--pk-ink)}
+.pk-riviera .tr p{margin:4px 0 0;line-height:1.55}
+.pk-riviera .pill{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--pk-paper);border:1px solid #e3d3ad;color:var(--pk-ink);font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.pk-riviera .pill:hover,.pk-riviera .pill.on{background:var(--pk-blue);color:#fff}
+.pk-riviera .pill.on{background:var(--pk-ink);border-color:var(--pk-ink)}
+.pk-riviera .car{offset-rotate:auto;animation:pk-riviera-tour 16s ease-in-out infinite alternate;position:absolute;left:0;top:0}
+.pk-riviera .grid{display:grid}
+.pk-riviera .note{margin:30px 0 0;text-align:center;font-size:13px;color:var(--pk-muted)}
+
+/* ---- chrome ---- */
+.pk-riviera .top{background:var(--pk-ink);color:#dce8f3;font-size:13px}
+.pk-riviera .top>div{max-width:1260px;margin:0 auto;padding:9px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.pk-riviera .top__r{display:flex;align-items:center;gap:18px}
+.pk-riviera .top__tel{color:#fff;font-weight:600}
+.pk-riviera .top__wa{color:var(--pk-sky)}
+.pk-riviera .top__chips{display:flex;gap:6px}
+.pk-riviera .top__stripe{height:8px;background:repeating-linear-gradient(90deg,var(--pk-blue) 0 30px,var(--pk-sand) 30px 60px);animation:pk-riviera-stripe 3s linear infinite}
+.pk-riviera .hdr{max-width:1260px;margin:0 auto;padding:20px 30px;display:flex;align-items:center;gap:28px}
+.pk-riviera .logo{display:flex;align-items:center;gap:12px;color:var(--pk-ink)}
+.pk-riviera .logo__a{display:block;font-size:30px;line-height:1}
+.pk-riviera .logo__b{display:block;font-size:11px;letter-spacing:.32em;color:var(--pk-accent);font-weight:600}
+.pk-riviera .nav{display:flex;gap:24px;margin-left:auto;font-weight:500;font-size:15px}
+.pk-riviera .nav a{position:relative;color:var(--pk-ink)}
+.pk-riviera .nav a[aria-current]{color:var(--pk-accent)}
+.pk-riviera .nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:6px;background:radial-gradient(circle at 3px 0,transparent 3px,var(--pk-accent) 3.5px 4.5px,transparent 5px) 0 0/8px 6px}
+.pk-riviera .hdr__cta{padding:12px 22px;border-radius:999px;background:var(--pk-accent);color:#fff;font-weight:600}
+.pk-riviera .hdr .hdr__cta{color:#fff}
+.pk-riviera .ftr{background:var(--pk-ink);color:#b5c6d8;font-size:15px}
+.pk-riviera .ftr__stripe{height:8px;background:repeating-linear-gradient(90deg,var(--pk-accent) 0 30px,#fff 30px 60px)}
+.pk-riviera .ftr__cols{max-width:1260px;margin:0 auto;padding:60px 30px 34px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:30px;line-height:2}
+.pk-riviera .ftr__brand{margin:0;font-size:32px;color:#fff;line-height:1}
+.pk-riviera .ftr__about{margin:12px 0 0;line-height:1.6}
+.pk-riviera .ftr__lang{margin:12px 0 0;font-size:13px}
+.pk-riviera .ftr__h{margin:0 0 4px;font-weight:600;color:#fff}
+.pk-riviera .ftr a.fk,.pk-riviera .ftr span.fk{display:block;color:#b5c6d8}
+.pk-riviera .ftr .ftr__tel{display:block;color:#fff}
+.pk-riviera .ftr .ftr__wa{display:block;color:var(--pk-sky)}
+.pk-riviera .ftr__blk{display:block;line-height:1.6}
+.pk-riviera .ftr__social{margin:10px 0 0;display:flex;gap:8px}
+.pk-riviera .ftr__social a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #1f3d60;color:#fff;font-size:12px;line-height:1}
+.pk-riviera .ftr__legal{border-top:1px solid #1f3d60}
+.pk-riviera .ftr__legal>div{max-width:1260px;margin:0 auto;padding:16px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:#7f93aa}
+
+/* ---- heroes ---- */
+.pk-riviera .hero{position:relative;min-height:780px;background:linear-gradient(180deg,var(--pk-sky) 0%,var(--pk-mist) 46%,#ffe8c2 62%)}
+.pk-riviera .sky{position:absolute;inset:0;width:100%;height:100%}
+.pk-riviera .hero__in{position:relative;max-width:1260px;margin:0 auto;padding:70px 30px 120px;display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:start}
+.pk-riviera .hero__k{margin:0 0 14px;font-weight:600;font-size:13px;letter-spacing:.26em;color:var(--pk-accent)}
+.pk-riviera .hero h1{margin:0;font-size:clamp(64px,7.4vw,112px);line-height:.95}
+.pk-riviera .hero__t{margin:24px 0 0;max-width:470px;font-size:19px;line-height:1.6;color:var(--pk-deep)}
+.pk-riviera .hero__tags{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px;font-size:14px;font-weight:500}
+.pk-riviera .hero__tags span{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.75)}
+.pk-riviera .aform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-15px;padding:34px 28px 26px;border-radius:0 0 18px 18px;background:var(--pk-paper);font-size:13px;font-weight:500;color:var(--pk-ink)}
+.pk-riviera .aform .full{grid-column:1/-1}
+.pk-riviera .aform__t{grid-column:1/-1;margin:0;font-size:34px}
+.pk-riviera .aform .btn{grid-column:1/-1;margin-top:4px;padding:15px}
+.pk-riviera .aform__n{grid-column:1/-1;margin:0;font-weight:400;color:var(--pk-muted)}
+.pk-riviera .phero{position:relative;background:linear-gradient(180deg,var(--pk-sky) 0%,var(--pk-mist) 52%,#ffe8c2 76%)}
+.pk-riviera .phero__in{position:relative;padding-top:60px;padding-bottom:150px;display:grid;grid-template-columns:1fr;gap:60px;align-items:start}
+.pk-riviera .phero__in.has-side{grid-template-columns:1.15fr 1fr}
+.pk-riviera .phero h1,.pk-riviera .phero .ptitle{margin:0;font-size:clamp(60px,6.6vw,98px);line-height:.96}
+.pk-riviera .phero--post h1{font-size:clamp(52px,5.4vw,80px);max-width:900px}
+.pk-riviera .phero__t{margin-top:22px;max-width:560px;color:var(--pk-deep)}
+.pk-riviera .phero__side{padding-top:10px}
+.pk-riviera .vdet__side{position:relative;padding-bottom:90px}
+.pk-riviera .vdet__ports{position:absolute;left:-30px;bottom:0;display:flex;gap:16px}
+.pk-riviera .vdet__ports .port{width:150px;padding:10px;flex:none}
+
+/* ---- home sections ---- */
+.pk-riviera .svcs{position:relative;padding:100px 30px 110px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .svcs__head{text-align:center;max-width:640px;margin:0 auto 50px}
+.pk-riviera .svcs__head .k{margin-bottom:8px}
+.pk-riviera .svcs__grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:start}
+.pk-riviera .svc{text-align:center;padding:0 8px;color:inherit;transition:scale .4s}
+.pk-riviera .svc:hover{scale:1.05}
+.pk-riviera .svc:nth-child(even){margin-top:60px}
+.pk-riviera .svc h3{margin:12px 0 8px;font:400 28px/1.05 var(--pk-head);color:var(--pk-ink)}
+.pk-riviera .svc p{margin:0;font-size:15px;line-height:1.55}
+.pk-riviera .svc .pr{margin-top:8px;font-weight:600;color:var(--pk-accent)}
+.pk-riviera .dots{display:block;width:100%;height:60px;margin-top:10px}
+.pk-riviera .amap{padding:100px 30px;background:var(--pk-dune2)}
+.pk-riviera .amap__head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:30px}
+.pk-riviera .amap__head p{margin:0;font-size:17px;line-height:1.6}
+.pk-riviera .stage{position:relative;width:1240px;margin:0 auto}
+.pk-riviera .stage>svg.bg{position:absolute;inset:0}
+.pk-riviera .town{position:absolute;width:150px}
+.pk-riviera .town b{display:block;font-size:30px}
+.pk-riviera .town a{color:inherit}
+.pk-riviera .hub{position:absolute;translate:-50% -50%;width:34px;height:34px;border-radius:50%;background:var(--pk-sun);box-shadow:0 0 0 8px rgba(246,178,60,.3)}
+.pk-riviera .hub__l{position:absolute;translate:-50% 0;margin:0;padding:8px 14px;border-radius:12px;background:var(--pk-ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.pk-riviera .amap__n{margin:26px 0 0;text-align:center;font-size:15px}
+.pk-riviera .dark{background:linear-gradient(180deg,var(--pk-ink),#113a63);color:#c8d8e8}
+.pk-riviera .quays{position:relative;padding:110px 30px 120px}
+.pk-riviera .splithead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:50px}
+.pk-riviera .splithead p{margin:0;max-width:420px;font-size:17px;line-height:1.6}
+.pk-riviera .on-dark{color:#fff}
+.pk-riviera .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:end}
+.pk-riviera .grid3 .quay:nth-child(2){margin-bottom:50px}
+.pk-riviera .bunt{display:block;width:100%}
+.pk-riviera .trust{padding:30px 30px 100px;background:var(--pk-sand)}
+.pk-riviera .trust h2{margin:0 0 44px;text-align:center;font-size:60px}
+.pk-riviera .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.pk-riviera .revs{padding:100px 30px 110px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-mist))}
+.pk-riviera .revs__head{text-align:center;margin-bottom:46px}
+.pk-riviera .revs__head p{margin:16px 0 0;font-size:16px}
+.pk-riviera .revs__head b{color:var(--pk-ink)}
+.pk-riviera .revs__head b.tp{color:#00a96e}
+.pk-riviera .revs__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;max-width:1120px;margin:0 auto}
+.pk-riviera .revs__grid .port:nth-child(3n+2){margin-top:50px}
+.pk-riviera .revs .note{margin-top:40px}
+.pk-riviera .scatter{max-width:1400px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
+.pk-riviera .scatter .port{flex:none}
+.pk-riviera .sunset{position:relative;min-height:560px;display:grid;place-items:start center;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--pk-sun),#ef7d4a 55%,var(--pk-accent))}
+.pk-riviera .sunset--home{min-height:520px;place-items:center}
+.pk-riviera .sunset__in{position:relative;padding:76px 30px 150px}
+.pk-riviera .sunset--home .sunset__in{padding:80px 30px 140px}
+.pk-riviera .sunset h2{margin:0;font-size:clamp(54px,6.4vw,92px);line-height:.95;color:#fff}
+.pk-riviera .sunset--home h2{font-size:clamp(56px,7vw,100px)}
+.pk-riviera .sunset__t{margin:20px auto 30px;max-width:480px;font-size:18px;line-height:1.6;color:#fff8ec}
+.pk-riviera .sunset__b{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.pk-riviera .sunset__b a{padding:16px 30px;border-radius:999px;font-weight:600}
+.pk-riviera .sunset__b a.w{background:#fff;color:var(--pk-ink)}
+.pk-riviera .sunset__b a.o{border:1.5px solid #fff;color:#fff}
+
+/* ---- services ---- */
+.pk-riviera .cabanas{padding:100px 0 20px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .sechead{text-align:center;max-width:640px;margin:0 auto 70px}
+.pk-riviera .cabana{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start;margin-bottom:90px}
+.pk-riviera .cabana.flip{grid-template-columns:1fr 1.1fr}
+.pk-riviera .cabana__panel{margin-top:110px;filter:drop-shadow(0 22px 34px rgba(13,42,74,.16))}
+.pk-riviera .cabana.flip .cabana__panel{margin-top:60px}
+.pk-riviera .cabana__panel .awning{height:34px}
+.pk-riviera .cabana__box{margin-top:-15px;padding:40px 36px 32px;border-radius:0 0 18px 18px;background:var(--pk-paper)}
+.pk-riviera .cabana__box h3{margin:0 0 12px;font-size:48px;line-height:1}
+.pk-riviera .cabana__box .lead{font-size:17px}
+.pk-riviera .cabana__go{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.pk-riviera .cabana__go span{font:400 30px var(--pk-head);color:var(--pk-accent)}
+.pk-riviera .cabana__go a{font-weight:600}
+.pk-riviera .loungers{padding:90px 0 100px;background:var(--pk-dune)}
+.pk-riviera .loungers__g{display:grid;grid-template-columns:.8fr 1.6fr;gap:70px;align-items:start}
+.pk-riviera .sticky{position:sticky;top:30px}
+.pk-riviera .lounger__b{flex:1}
+.pk-riviera .lounger__b b{display:block;font-size:36px;line-height:1.05}
+.pk-riviera .lounger__b span{display:block;margin-top:6px;font-size:16px;line-height:1.55}
+.pk-riviera .lounger__p{align-self:center;min-width:190px;text-align:right;font-weight:600;color:var(--pk-accent)}
+.pk-riviera .road{padding:100px 0 60px;background:linear-gradient(180deg,var(--pk-mist),var(--pk-sand))}
+.pk-riviera .road__stage{position:relative;width:1200px;height:260px;margin:0 auto}
+.pk-riviera .road__stage svg.bg{position:absolute;inset:0}
+.pk-riviera .stop{position:absolute;translate:-50% -50%;width:220px;text-align:center}
+.pk-riviera .stop__i{display:inline-grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--pk-paper);box-shadow:0 0 0 6px #f6b23c55,0 12px 24px rgba(13,42,74,.18);color:var(--pk-accent)}
+.pk-riviera .stop b{display:block;margin-top:12px;font-size:28px}
+.pk-riviera .stop span{display:block;font-size:15px;line-height:1.5}
+.pk-riviera .rings{padding:40px 0 110px}
+.pk-riviera .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.pk-riviera .rings .lr{text-align:center}
+.pk-riviera .rings .lr:nth-child(even){margin-top:40px}
+.pk-riviera .rings .lr b{display:block;margin-top:14px;font-size:26px}
+.pk-riviera .rings .lr span{font-size:15px}
+.pk-riviera .stdl{padding:100px 0}
+.pk-riviera .stdl__g{display:grid;grid-template-columns:1fr 1fr;gap:40px 70px}
+.pk-riviera .stdl .lr{display:flex;gap:24px;align-items:center}
+.pk-riviera .stdl .lr b{display:block;font-size:30px}
+.pk-riviera .stdl .lr span{font-size:16px;line-height:1.55}
+.pk-riviera .tags{padding:80px 0 100px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .tags__g{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:-30px}
+.pk-riviera .tag{text-align:center;transform-origin:50% 0}
+.pk-riviera .tag__str{display:block;width:2px;margin-left:auto;margin-right:auto;background:var(--pk-ink)}
+.pk-riviera .tag__c{padding:26px 18px 24px;border-radius:0 0 90px 90px;background:var(--pk-paper);box-shadow:0 16px 30px rgba(13,42,74,.12);border-top:8px solid}
+.pk-riviera .tag__c b{display:block;margin:8px 0 6px;font-size:26px}
+.pk-riviera .tag__c span{font-size:15px;line-height:1.5}
+.pk-riviera .tline{padding:100px 0 90px}
+.pk-riviera .tline__stage{position:relative;width:1200px;height:270px;margin:0 auto}
+.pk-riviera .tline__stage svg.bg{position:absolute;inset:0}
+.pk-riviera .tstop{position:absolute;translate:-50% 0;width:230px;text-align:center}
+.pk-riviera .tstop__i{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--pk-ink);color:var(--pk-sun)}
+.pk-riviera .tstop b{display:block;margin-top:8px;font-size:28px;color:#fff}
+.pk-riviera .tstop span{display:block;font-size:15px;color:#c8d8e8}
+.pk-riviera .tline__card{margin:30px auto 0;max-width:460px;padding:18px 24px;border-radius:14px;background:rgba(255,255,255,.06);text-align:center}
+.pk-riviera .tline__card p{margin:0}
+.pk-riviera .fares{padding:100px 0;background:var(--pk-dune2)}
+.pk-riviera .fares__g{display:grid;grid-template-columns:.75fr 1.6fr;gap:60px;align-items:center}
+.pk-riviera .fares__g .btnp{margin:22px 0 0}
+.pk-riviera .pick{padding:100px 0;background:linear-gradient(180deg,var(--pk-sand),var(--pk-mist))}
+.pk-riviera .pick__g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pk-riviera .pick a{display:block;color:inherit;text-align:center}
+.pk-riviera .pick a:nth-child(3n+2){margin-top:50px}
+.pk-riviera .pick .port{width:280px;margin:0 auto}
+.pk-riviera .pick b{display:block;margin-top:20px;font-size:34px}
+.pk-riviera .pick span{display:block;font-size:16px}
+.pk-riviera .pick .pr{margin-top:6px;font-weight:600;color:var(--pk-accent)}
+.pk-riviera .faqs{padding:100px 0}
+.pk-riviera .faqs__g{display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:start}
+.pk-riviera .faqs__side{padding-top:40px}
+.pk-riviera .faqs--grad{padding:90px 0 100px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-mist))}
+.pk-riviera .narrow{max-width:960px}
+.pk-riviera .mb30{margin-bottom:30px}
+
+/* ---- fleet ---- */
+.pk-riviera .berths{padding:100px 0 50px}
+.pk-riviera .berth{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;margin-bottom:60px}
+.pk-riviera .berth .quay .main{height:330px;border-radius:200px 200px 0 0}
+.pk-riviera .berth__tx{padding-top:40px}
+.pk-riviera .berth__tx h2{margin:0;font-size:56px;color:#fff;line-height:1}
+.pk-riviera .berth__tx h2 a{color:inherit}
+.pk-riviera .berth__d{margin:14px 0 18px;font-size:17px;line-height:1.6}
+.pk-riviera .berth__cap{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:#fff;align-items:center}
+.pk-riviera .berth__cap span{display:inline-flex;gap:8px;align-items:center}
+.pk-riviera .berth__cap svg{color:var(--pk-sun)}
+.pk-riviera .berth__f{margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.pk-riviera .berth__f .mk{color:var(--pk-sky)}
+.pk-riviera .berth__buy{margin:22px 0 0;display:flex;align-items:center;gap:22px}
+.pk-riviera .berth__buy .h{font-size:40px;color:var(--pk-sun)}
+.pk-riviera .berth__buy a{color:var(--pk-sky)}
+.pk-riviera .searule{display:block;width:100%;height:70px}
+.pk-riviera .cmp{padding:70px 0 100px}
+.pk-riviera .cmp .wrap{max-width:1000px}
+.pk-riviera .chooser{padding:90px 0 80px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .chooser__g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pk-riviera .chooser a{display:block;text-align:center;color:inherit}
+.pk-riviera .chooser a:nth-child(odd){margin-top:40px}
+.pk-riviera .chooser a span{display:block;margin-top:-6px;font-size:17px}
+.pk-riviera .chooser a b{display:block;font-size:34px;color:var(--pk-ink)}
+.pk-riviera .sand{height:16px;margin-top:30px;border-radius:50%;background:#e3cf9f}
+.pk-riviera .pebbles{padding:90px 0 110px;background:var(--pk-dune)}
+.pk-riviera .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.pk-riviera .pebble{text-align:center}
+.pk-riviera .pebble b{display:block;margin:6px 0 4px;font-size:26px}
+.pk-riviera .pebble span{font-size:15px}
+.pk-riviera .pens{padding:70px 0 90px}
+.pk-riviera .pens__line{height:2px;background:var(--pk-ink);margin:0 -40px}
+.pk-riviera .pens__g{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;max-width:1000px;margin:0 auto}
+.pk-riviera .pen{text-align:center;transform-origin:50% 0}
+.pk-riviera .pen>div{padding:22px 10px 54px;color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.pk-riviera .pen b{display:block;font-size:46px;line-height:1;color:inherit}
+.pk-riviera .pen span{font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.pk-riviera .onb{padding:60px 0 100px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .onb__g{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:start}
+.pk-riviera .onb ul{list-style:none;margin:24px 0 0;padding:0}
+.pk-riviera .onb li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1.5px dashed var(--pk-dash);color:var(--pk-blue)}
+.pk-riviera .onb li .n{font-size:18px;color:var(--pk-ink)}
+.pk-riviera .onb li .m{margin-left:auto;font-size:13px;color:var(--pk-muted)}
+.pk-riviera .onb__note{margin:16px 0 0;font-size:14px;color:var(--pk-muted)}
+.pk-riviera .ideal__g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end}
+.pk-riviera .ideal__g b{display:block;margin-top:12px;font-size:28px}
+.pk-riviera .pl{padding:90px 0;background:var(--pk-dune2)}
+.pk-riviera .alsoq{padding:100px 0 110px}
+.pk-riviera .alsoq .splithead{margin-bottom:46px}
+.pk-riviera .alsoq__g{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:900px}
+.pk-riviera .alsoq__g .quay:nth-child(even){margin-bottom:40px}
+.pk-riviera .alsoq__g{align-items:end}
+.pk-riviera .alsoq .splithead a{color:var(--pk-sky)}
+
+/* ---- areas ---- */
+.pk-riviera .coast{padding:90px 0 60px}
+.pk-riviera .coast__head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:26px}
+.pk-riviera .coast__head p{margin:0;font-size:16px;line-height:1.6;display:flex;flex-wrap:wrap;gap:18px}
+.pk-riviera .coast__map{position:relative;width:1240px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 26px 50px rgba(13,42,74,.16)}
+.pk-riviera .coast__map svg{display:block}
+.pk-riviera .regions{padding:60px 0 100px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .regions .wrap{max-width:1100px}
+.pk-riviera .regions .chair{min-height:90px}
+.pk-riviera .regions h3{margin:0 0 12px;font-size:38px}
+.pk-riviera .regions .pills{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.pk-riviera .village{padding:90px 0;background:var(--pk-mist)}
+.pk-riviera .village__g{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.pk-riviera .village .lead{margin:16px 0 24px}
+.pk-riviera .village__b{margin:0;display:flex;flex-wrap:wrap;gap:14px}
+.pk-riviera .qband{position:relative;margin-top:-70px;padding:0 0 30px}
+.pk-riviera .qband .awning{height:30px}
+.pk-riviera .qband form{display:grid;grid-template-columns:1.4fr 1.2fr 1fr .8fr auto;gap:14px;align-items:end;margin-top:-15px;padding:30px 28px 24px;border-radius:0 0 18px 18px;background:var(--pk-paper);font-size:13px;font-weight:500;color:var(--pk-ink)}
+.pk-riviera .qband__t{grid-column:1/-1;margin:0;font-size:28px}
+.pk-riviera .harb{padding:80px 0 100px}
+.pk-riviera .harb__g{display:grid;grid-template-columns:.7fr 1.6fr;gap:60px}
+.pk-riviera .harb__list{position:relative;padding-left:58px}
+.pk-riviera .harb__list>svg{position:absolute;left:0;top:0;height:100%}
+.pk-riviera .harb__row{position:relative;display:grid;grid-template-columns:1fr 160px 120px;gap:20px;align-items:center;padding:18px 0;border-bottom:1.5px dashed var(--pk-dash);color:var(--pk-ink)}
+.pk-riviera .harb__row .h{font-size:32px}
+.pk-riviera .harb__row .h i{font-style:normal;color:var(--pk-accent)}
+.pk-riviera .harb__row b{text-align:right;color:var(--pk-accent)}
+.pk-riviera .buoy{position:absolute;left:-58px;top:22px;width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--pk-accent) 0 90deg,#fff 0 180deg,var(--pk-accent) 0 270deg,#fff 0);box-shadow:0 0 0 4px var(--pk-sand)}
+.pk-riviera .places{padding:100px 0}
+.pk-riviera .places__g{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+.pk-riviera .places ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.pk-riviera .places li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1f3d60;color:var(--pk-sun)}
+.pk-riviera .places li span{font-size:18px;color:#fff}
+.pk-riviera .places__n{margin:20px 0 0;font-size:15px}
+.pk-riviera .places__ph{display:grid;gap:24px;justify-items:center}
+.pk-riviera .places__ph .port{width:420px;flex:none}
+.pk-riviera .near{padding:90px 0 70px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-dune))}
+.pk-riviera .near a{display:block;text-align:center;color:var(--pk-ink)}
+.pk-riviera .near a b{display:block;font-size:28px}
+.pk-riviera .near a span{font-size:14px}
+
+/* ---- blog ---- */
+.pk-riviera .feat{padding:90px 0 60px}
+.pk-riviera .feat__g{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;color:inherit}
+.pk-riviera .feat__pic{position:relative}
+.pk-riviera .feat__badge{position:absolute;right:-20px;top:60px;padding:10px 18px;border-radius:999px;background:var(--pk-accent);color:#fff;font-weight:600;rotate:6deg}
+.pk-riviera .feat__t{margin:0;font-size:58px;line-height:1}
+.pk-riviera .feat .lead{margin:18px 0 22px}
+.pk-riviera .feat__m{margin:0 0 24px;font-size:14px;color:var(--pk-muted)}
+.pk-riviera .cats{padding:10px 0 20px}
+.pk-riviera .cats__l{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pk-riviera .plist{padding:50px 0 90px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-mist))}
+.pk-riviera .plist__g{display:grid;grid-template-columns:1fr 1fr;column-gap:70px}
+.pk-riviera .plist__a{display:flex;gap:26px;align-items:center;color:var(--pk-ink);margin:0 0 50px}
+.pk-riviera .plist__a:nth-child(even){margin:80px 0 -30px}
+.pk-riviera .plist__a .port{width:190px;padding:10px;flex:none}
+.pk-riviera .plist__a .k{display:block;margin:0 0 6px;font-size:12px}
+.pk-riviera .plist__a b{display:block;font-size:32px;line-height:1.05}
+.pk-riviera .plist__a .m{display:block;margin-top:8px;font-size:14px;color:var(--pk-muted)}
+.pk-riviera .more{text-align:center;margin:40px 0 0}
+.pk-riviera .news{padding:0 0 100px;background:var(--pk-mist)}
+.pk-riviera .news .wrap{max-width:760px;text-align:center}
+.pk-riviera .news .lead{margin:14px 0 26px}
+.pk-riviera .news form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:end}
+.pk-riviera .news label{flex:1;min-width:260px;text-align:left;font-size:13px;font-weight:500;color:var(--pk-ink)}
+.pk-riviera .news__n{margin:14px 0 0;font-size:13px;color:var(--pk-muted)}
+.pk-riviera .art{padding:0 0 40px}
+.pk-riviera .art .wrap{max-width:1100px}
+.pk-riviera .art__pic{margin-top:-60px;position:relative}
+.pk-riviera .art__pic .arch{height:440px;border-radius:300px 300px 0 0}
+.pk-riviera .art__g{display:grid;grid-template-columns:200px 1fr;gap:60px;margin-top:40px}
+.pk-riviera .art__side{font-size:14px;line-height:1.7}
+.pk-riviera .art__side b{color:var(--pk-ink)}
+.pk-riviera .art__sample{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#ffe8c2;color:var(--pk-ink)}
+.pk-riviera .art__sh{margin:20px 0 8px;font-weight:600;color:var(--pk-ink)}
+.pk-riviera .art__share{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.pk-riviera .art__body{max-width:720px;color:var(--pk-deep)}
+.pk-riviera .art__body p{margin:0 0 20px;font-size:18px;line-height:1.75}
+.pk-riviera .art__body h2{margin:44px 0 16px;font-size:42px;line-height:1.05}
+.pk-riviera .art__body ul{margin:0 0 20px;padding-left:22px;font-size:18px;line-height:1.75}
+.pk-riviera .art__q{margin:44px 0;padding:30px 0;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12'%3E%3Cpath d='M0 6q15-8 30 0t30 0' fill='none' stroke='%231f6fb2' stroke-width='2'/%3E%3C/svg%3E") repeat-x top,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12'%3E%3Cpath d='M0 6q15-8 30 0t30 0' fill='none' stroke='%231f6fb2' stroke-width='2'/%3E%3C/svg%3E") repeat-x bottom}
+.pk-riviera .art__q p{margin:0;font-family:var(--pk-head);font-size:44px;line-height:1.1;color:var(--pk-ink)}
+.pk-riviera .art__box{margin:40px 0;filter:drop-shadow(0 20px 30px rgba(13,42,74,.16))}
+.pk-riviera .art__box .awning{height:28px}
+.pk-riviera .art__box>div:last-child{margin-top:-15px;padding:30px 28px 26px;border-radius:0 0 18px 18px;background:var(--pk-paper)}
+.pk-riviera .art__box .art__bt{margin:0 0 14px;font-family:var(--pk-head);font-size:32px;line-height:1.1;color:var(--pk-ink)}
+.pk-riviera .relp{padding:80px 0 100px;background:linear-gradient(180deg,var(--pk-sand),var(--pk-mist))}
+.pk-riviera .relp a{display:block;text-align:center;color:var(--pk-ink)}
+.pk-riviera .relp a:nth-child(3n+2){margin-top:40px}
+.pk-riviera .relp .port{width:240px;padding:13px;margin:0 auto}
+.pk-riviera .relp .k{display:block;margin:18px 0 6px;font-size:12px}
+.pk-riviera .relp b{font-size:30px;line-height:1.05}
+
+/* ---- about ---- */
+.pk-riviera .story{padding:100px 0 80px}
+.pk-riviera .story__g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pk-riviera .story .lead+.lead{margin-top:16px}
+.pk-riviera .story__sig{margin:18px 0 0;font-family:var(--pk-head);font-size:28px;color:var(--pk-ink)}
+.pk-riviera .story__ph{position:relative;height:440px}
+.pk-riviera .story__ph .port{position:absolute}
+.pk-riviera .story__ph .a{width:340px;padding:18px;right:0;top:0}
+.pk-riviera .story__ph .b{width:220px;padding:12px;left:20px;bottom:0}
+.pk-riviera .suns{padding:70px 0 90px;background:linear-gradient(180deg,var(--pk-mist),#ffe8c2)}
+.pk-riviera .sun{text-align:center}
+.pk-riviera .sun:nth-child(even){margin-top:40px}
+.pk-riviera .sun__c{position:relative;width:170px;height:170px;margin:0 auto;display:grid;place-items:center}
+.pk-riviera .sun__c svg{position:absolute;inset:0}
+.pk-riviera .sun__c b{position:relative;font-size:56px;color:var(--pk-ink)}
+.pk-riviera .sun__c b.sm{font-size:26px}
+.pk-riviera .sun__l{display:block;margin-top:10px;font-weight:500;color:var(--pk-ink)}
+.pk-riviera .crew{padding:100px 0}
+.pk-riviera .crew__g{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.pk-riviera .crew__g>div{text-align:center}
+.pk-riviera .crew__g>div:nth-child(even){margin-top:50px}
+.pk-riviera .crew .port{width:230px;padding:12px;margin:0 auto}
+.pk-riviera .crew b{display:block;margin-top:16px;font-size:30px;color:#fff}
+.pk-riviera .crew span{font-size:15px}
+.pk-riviera .crew__n{margin:40px 0 0;text-align:center;font-size:13px;color:#9fb3c8}
+.pk-riviera .joins{padding:90px 0;background:var(--pk-dune)}
+.pk-riviera .joins__g{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.pk-riviera .joins__pills{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.pk-riviera .joins__all{font-weight:600}
+.pk-riviera .joins__box{position:relative;padding:40px;border-radius:24px;background:var(--pk-ink);color:#c8d8e8;overflow:hidden}
+.pk-riviera .joins__box>svg{position:absolute;right:30px;top:24px}
+.pk-riviera .joins__box h2{margin:0 0 14px;font-size:50px;color:#fff}
+.pk-riviera .joins__box p.t{margin:0 0 22px;max-width:380px;font-size:17px;line-height:1.6}
+.pk-riviera .rich{padding:90px 0}
+.pk-riviera .rich .wrap{max-width:860px}
+.pk-riviera .rich .lead{margin-top:16px}
+
+/* ---- contact ---- */
+.pk-riviera .book{padding:80px 0 100px}
+.pk-riviera .book__g{display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:start}
+.pk-riviera .book form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:-15px;padding:40px 34px 32px;border-radius:0 0 18px 18px;background:var(--pk-paper);font-size:13px;font-weight:500;color:var(--pk-ink)}
+.pk-riviera .book form .full{grid-column:1/-1}
+.pk-riviera .book__t{grid-column:1/-1;margin:0;font-size:40px}
+.pk-riviera .book fieldset{grid-column:1/-1;margin:0;padding:0;border:0}
+.pk-riviera .book legend{margin-bottom:6px}
+.pk-riviera .trip{display:flex;gap:8px}
+.pk-riviera .trip label{flex:1;display:block;cursor:pointer}
+.pk-riviera .trip input{position:absolute;opacity:0}
+.pk-riviera .tt{display:block;padding:11px 10px;border:1px solid #d7cdb8;border-radius:999px;text-align:center;font-size:14px;transition:background .3s}
+.pk-riviera .trip input:checked+.tt{background:var(--pk-blue);border-color:var(--pk-blue);color:#fff}
+.pk-riviera .trip input:focus-visible+.tt{outline:2px solid var(--pk-accent)}
+.pk-riviera .xtra{display:flex;flex-wrap:wrap;gap:10px 24px}
+.pk-riviera .xtra label{display:flex;gap:8px;align-items:center;font-weight:400}
+.pk-riviera .xtra input{accent-color:var(--pk-accent);width:18px;height:18px}
+.pk-riviera .book form .btn{grid-column:1/-1}
+.pk-riviera .book__n{grid-column:1/-1;margin:0;font-weight:400;color:var(--pk-muted)}
+.pk-riviera .info{list-style:none;margin:0;padding:0}
+.pk-riviera .info li{display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-bottom:1.5px dashed var(--pk-dash)}
+.pk-riviera .info li b{display:block;font-size:24px}
+.pk-riviera .info li span{font-size:16px}
+.pk-riviera .info li .v a{font-weight:600}
+
+@media (max-width:860px){
+  .pk-riviera .hero__in,.pk-riviera .phero__in.has-side,.pk-riviera .svcs__grid,.pk-riviera .amap__head,.pk-riviera .grid3,.pk-riviera .grid4,.pk-riviera .grid5,.pk-riviera .grid6,
+  .pk-riviera .revs__grid,.pk-riviera .ftr__cols,.pk-riviera .cabana,.pk-riviera .cabana.flip,.pk-riviera .loungers__g,.pk-riviera .stdl__g,.pk-riviera .tags__g,.pk-riviera .fares__g,
+  .pk-riviera .pick__g,.pk-riviera .faqs__g,.pk-riviera .berth,.pk-riviera .chooser__g,.pk-riviera .pens__g,.pk-riviera .onb__g,.pk-riviera .ideal__g,.pk-riviera .alsoq__g,
+  .pk-riviera .coast__head,.pk-riviera .village__g,.pk-riviera .qband form,.pk-riviera .harb__g,.pk-riviera .places__g,.pk-riviera .places ul,.pk-riviera .feat__g,.pk-riviera .plist__g,
+  .pk-riviera .art__g,.pk-riviera .story__g,.pk-riviera .crew__g,.pk-riviera .joins__g,.pk-riviera .book__g{grid-template-columns:1fr}
+  .pk-riviera .nav{display:none}
+  .pk-riviera .wide{overflow-x:auto}
+  .pk-riviera .h2,.pk-riviera .h2--68{font-size:44px}
+  .pk-riviera .svc:nth-child(even),.pk-riviera .rings .lr:nth-child(even),.pk-riviera .sun:nth-child(even),.pk-riviera .crew__g>div:nth-child(even),.pk-riviera .plist__a:nth-child(even){margin-top:0}
+  .pk-riviera .places__ph .port{width:280px}
+  .pk-riviera .harb__row{grid-template-columns:1fr auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .pk-riviera *,.pk-riviera *::before,.pk-riviera *::after{animation:none !important;transition:none !important}
+}
+
+/* ---------- Mobile menu ---------- */
+.pk-riviera .sk-mnav{
+  --sk-mnav-bg:var(--pk-paper);--sk-mnav-fg:var(--pk-ink);--sk-mnav-line:var(--pk-dash);--sk-mnav-hover:var(--pk-mist);
+  --sk-mnav-accent:var(--pk-accent);--sk-mnav-accent-fg:#fff;--sk-mnav-current:var(--pk-accent);--sk-mnav-radius:18px;
+  --sk-mnav-font:var(--pk-body);--sk-mnav-weight:500;
+  --sk-mnav-btn-radius:999px;--sk-mnav-btn-line:rgba(13,42,74,.3);--sk-mnav-btn-fg:var(--pk-ink)
+}
+.pk-riviera .sk-mnav .sk-mnav__panel a{color:var(--pk-ink)}
+.pk-riviera .sk-mnav .sk-mnav__panel nav a[aria-current="page"]{color:var(--pk-accent)}
+.pk-riviera .sk-mnav .sk-mnav__panel .sk-mnav__cta{color:#fff;border-radius:999px}
+@media (max-width:1100px){
+  .pk-riviera .nav{display:none}
+  .pk-riviera .sk-mnav{display:block}
+  .pk-riviera .hdr{gap:16px}
+  .pk-riviera .hdr__cta{margin-left:auto}
+}
+@media (max-width:480px){
+  .pk-riviera .hdr{padding:16px 20px}
+  .pk-riviera .hdr__cta{display:none}
+  .pk-riviera .hdr .sk-mnav{margin-left:auto}
+  .pk-riviera .logo__a{font-size:24px}
+}

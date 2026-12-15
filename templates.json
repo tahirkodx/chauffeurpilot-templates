@@ -1,0 +1,212 @@
+[
+ {
+  "id": "access",
+  "name": "Access",
+  "bestFor": "Accessible and assisted travel",
+  "accent": "#00534f",
+  "page": "#fff7ec"
+ },
+ {
+  "id": "alpine",
+  "name": "Alpine",
+  "bestFor": "Ski and mountain transfers",
+  "accent": "#e0412f",
+  "page": "#eef3f6"
+ },
+ {
+  "id": "arrivals",
+  "name": "Arrivals",
+  "bestFor": "Airport transfers",
+  "accent": "#ffc400",
+  "page": "#eaf3fd"
+ },
+ {
+  "id": "aviation",
+  "name": "Aviation",
+  "bestFor": "Private aviation and FBO transfers",
+  "accent": "#4fe3a1",
+  "page": "#060708"
+ },
+ {
+  "id": "cinema",
+  "name": "Cinema",
+  "bestFor": "Film, TV and production travel",
+  "accent": "#c41a35",
+  "page": "#000000"
+ },
+ {
+  "id": "coastline",
+  "name": "Coastline",
+  "bestFor": "Seaside, cruise ports and holidays",
+  "accent": "#e8714a",
+  "page": "#f5ede0"
+ },
+ {
+  "id": "county",
+  "name": "County",
+  "bestFor": "Rural and county chauffeurs",
+  "accent": "#c49a45",
+  "page": "#fbf9f4"
+ },
+ {
+  "id": "crest",
+  "name": "Crest",
+  "bestFor": "Long-established family firms",
+  "accent": "#7a1f2b",
+  "page": "#efe6d2"
+ },
+ {
+  "id": "deco",
+  "name": "Deco",
+  "bestFor": "Evenings, galas and luxury hire",
+  "accent": "#b08d45",
+  "page": "#0d1015"
+ },
+ {
+  "id": "discreet",
+  "name": "Discreet",
+  "bestFor": "VIP and close protection",
+  "accent": "#ffffff",
+  "page": "#0b0b0b"
+ },
+ {
+  "id": "electric",
+  "name": "Electric",
+  "bestFor": "Electric and eco fleets",
+  "accent": "#0b7a4b",
+  "page": "#f6f8f4"
+ },
+ {
+  "id": "family",
+  "name": "Family",
+  "bestFor": "Family trips and school runs",
+  "accent": "#ff7a59",
+  "page": "#fff8ef"
+ },
+ {
+  "id": "golden-hour",
+  "name": "Golden Hour",
+  "bestFor": "Weddings",
+  "accent": "#b4475a",
+  "page": "#fff6ec"
+ },
+ {
+  "id": "groups",
+  "name": "Groups",
+  "bestFor": "Minibus and group travel",
+  "accent": "#f26b1d",
+  "page": "#f3f5f9"
+ },
+ {
+  "id": "gulf",
+  "name": "Gulf",
+  "bestFor": "Gulf and Arabic-speaking clients",
+  "accent": "#e0b257",
+  "page": "#1b1430"
+ },
+ {
+  "id": "headlights",
+  "name": "Headlights",
+  "bestFor": "Late-night and long-distance",
+  "accent": "#ffb547",
+  "page": "#070b14"
+ },
+ {
+  "id": "heritage",
+  "name": "Heritage",
+  "bestFor": "Classic and executive cars",
+  "accent": "#a7864a",
+  "page": "#f7f2e8"
+ },
+ {
+  "id": "highlands",
+  "name": "Highlands",
+  "bestFor": "Scottish tours and estates",
+  "accent": "#a3312a",
+  "page": "#f2f0ea"
+ },
+ {
+  "id": "isometric",
+  "name": "Isometric",
+  "bestFor": "City transfers with character",
+  "accent": "#ff5d73",
+  "page": "#f7f4ec"
+ },
+ {
+  "id": "journey",
+  "name": "Journey",
+  "bestFor": "Long-distance journeys",
+  "accent": "#d6402b",
+  "page": "#f3efe6"
+ },
+ {
+  "id": "kinetic",
+  "name": "Kinetic",
+  "bestFor": "Urban and corporate fleets",
+  "accent": "#e63312",
+  "page": "#f2efe9"
+ },
+ {
+  "id": "matchday",
+  "name": "Matchday",
+  "bestFor": "Sports events and match days",
+  "accent": "#ff5a1f",
+  "page": "#15151c"
+ },
+ {
+  "id": "nightline",
+  "name": "Nightline",
+  "bestFor": "Nights out and late pick-ups",
+  "accent": "#e8c98b",
+  "page": "#0f0d16"
+ },
+ {
+  "id": "occasions",
+  "name": "Occasions",
+  "bestFor": "Weddings and special occasions",
+  "accent": "#6e1f2f",
+  "page": "#faf6f0"
+ },
+ {
+  "id": "paperfold",
+  "name": "Paperfold",
+  "bestFor": "Friendly local firms",
+  "accent": "#e4572e",
+  "page": "#f5f0e6"
+ },
+ {
+  "id": "poster",
+  "name": "Poster",
+  "bestFor": "Tours and heritage transfers",
+  "accent": "#d9482b",
+  "page": "#efe5cf"
+ },
+ {
+  "id": "prestige",
+  "name": "Prestige",
+  "bestFor": "Executive and corporate chauffeurs",
+  "accent": "#b8955a",
+  "page": "#f6f3ec"
+ },
+ {
+  "id": "riviera",
+  "name": "Riviera",
+  "bestFor": "Coastal and resort transfers",
+  "accent": "#d8453a",
+  "page": "#fbf6ec"
+ },
+ {
+  "id": "skyline",
+  "name": "Skyline",
+  "bestFor": "City and corporate transfers",
+  "accent": "#ff6b4a",
+  "page": "#eef5fb"
+ },
+ {
+  "id": "tours",
+  "name": "Tours",
+  "bestFor": "Sightseeing and day tours",
+  "accent": "#b5562f",
+  "page": "#f4efe4"
+ }
+]
